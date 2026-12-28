@@ -90,7 +90,7 @@ The [library report](verification/checks.txt) and [comparison report](comparison
 
 The project grew out of [Physics Commons (OpenRSI-Physics), problem PC-141](https://openrsi.foundation/openrsi-physics/#commons/p/PC-141), in the [Physics Commons catalogue](https://doi.org/10.5281/zenodo.25305117). It assumes no gauge group, distinguished stress tensor or positive mass gap. The gap criteria test a proposed bound. Establishing the required data for Yang–Mills theory and deriving the analytic input from tensor Osterwalder–Schrader axioms remain separate problems.
 
-See [source history and assistance](PROVENANCE.md) and [citation metadata](CITATION.cff).
+See [source history and assistance](PROVENANCE.md), the [work log](log.md) and [citation metadata](CITATION.cff).
 
 ## Licenses
 

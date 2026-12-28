@@ -1,0 +1,18 @@
+Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Library input SHA-256 f9fcca8017e281a1e3ee48c833ca2ac0f7c2b67e5804625feb32d9d8b16b8d57
+Comparison input SHA-256 25731f61e92a52d307742e4c56b56481c4b2de9b9dc15cd3ab8ef34159d1f3cb
+Upstream files 39, original warnings 132
+Source manifest SHA-256 062e11f15082e58cb81364f65c70b2027ce8d4521450fa41b4cac2fb133f79fd
+OSComparison axiom reports 22
+OSBoundary axiom reports 15
+OSProduction axiom reports 8
+Named axiom reports 45, no comparison warnings
+Reports SHA-256 7636b7b3c2009f970420bbc78bc7f87627600b9ddb6719e2633fed9959492e79
+Comparison modules 3, safe declarations 90, theorem declarations 78
+Skipped unsafe or partial client declarations 0
+Additional external dependencies selected for replay 347
+All direct dependencies present in the base or the replay set
+Checking transitive dependencies
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+Comparison kernel replay passed

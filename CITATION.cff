@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of TensorWightman used in your work."
+type: software
+title: "TensorWightman"
+version: "1.0.0"
+date-released: 2026-12-28
+authors:
+  - family-names: Rubtsov
+    given-names: Grigory I.
+    affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+    orcid: "https://orcid.org/0000-0002-6106-2673"
+repository-code: "https://github.com/rgbeast/TensorWightman"
+url: "https://github.com/rgbeast/TensorWightman/releases/tag/v1.0.0"
+keywords:
+  - axiomatic quantum field theory
+  - tensor fields
+  - Wightman reconstruction
+  - reflection positivity
+  - formal verification
+  - Lean
+preferred-citation:
+  type: generic
+  title: "Tensor Wightman reconstruction and determination from reflected data in Lean"
+  authors:
+    - family-names: Rubtsov
+      given-names: Grigory I.
+      affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+      orcid: "https://orcid.org/0000-0002-6106-2673"
+  year: 2026
+  url: "https://github.com/rgbeast/TensorWightman/releases/download/v1.0.0/paper.pdf"

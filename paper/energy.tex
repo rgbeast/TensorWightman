@@ -1,0 +1,154 @@
+\section{The Hamiltonian and the lower mass bound}\label{sec:energy}
+
+\subsection{Recovering a closed graph}
+
+Let \(G\) be the full reflected table of a Wightman hierarchy on the
+chosen windows. The Gram quotient of the formal columns, followed by
+completion, gives a Hilbert space \(\Hil_G\) with total vectors \(e_s\)
+and \(\ip{e_s}{e_t}=G(s,t)\). The map \(J e_s=v_s\) into the physical
+space is isometric. A vector orthogonal to all \(v_s\) gives zero
+analytic coefficients on every rational window, hence zero boundary
+coefficients on all word vectors. Thus \(J\) is unitary.
+
+Put \(h_k=1/(k+1)\). For a column \(t\) advance all its Euclidean times
+by \(h_k\). Use the resulting column \(t_k\) if it is in the same
+window, and \(t_k=t\) otherwise. Openness ensures that the fallback
+affects at most finitely many \(k\) for each fixed \(t\). Put
+\[
+       y_t=\lim_k\frac{e_t-e_{t_k}}{h_k},\qquad
+       A_{st}=\lim_k\frac{G(s,t)-G(s,t_k)}{h_k}.
+\]
+
+\begin{theorem}[Energy graph]\label{thm:graph}
+For data of Wightman origin the vector limits exist in norm and
+\(A_{st}=\ip{e_s}{y_t}\). The closed linear span of \((e_t,y_t)\)
+in \(\Hil_G\oplus\Hil_G\) is the graph of a unique nonnegative
+self-adjoint operator. The map \(J\oplus J\) sends that graph onto
+the entire graph of the physical Hamiltonian \(H\).
+\end{theorem}
+
+\begin{proof}
+Advancing all times by \(h\) acts on a damped vector by \(e^{-hH}\).
+This follows from the multiplier \(e^{-h p^0}\) for the total momentum
+of the packet. Every point in the positive ordered chamber can first
+be moved slightly backwards and still be in that chamber. Its vector
+is therefore in the range of a strictly positive heat shift and belongs
+to \(\operatorname{Dom}H\), since
+\(\norm{H e^{-hH}}\le 1/h\). The strong derivative has the stated sign.
+This proves the two limits and inclusion in the graph.
+
+For the other inclusion let \(K\) be the closed linear span of the
+physical graph pairs. At each tuple one can move a smaller open
+window forward by a rational time \(0<s<1\) into the given
+window. Membership in \(K\) for the shifted pairs is a closed linear
+condition on the unshifted vectors, pulled back by the bounded map
+\(v\mapsto(e^{-sH}v,H e^{-sH}v)\). Continuity and analytic uniqueness
+extend it from the smaller patch to the ordered chamber. Advance the
+input by \(1-s\), which keeps it in the chamber. The total shift is now
+one for every tuple, even though the choice of \(s\) depended on the window.
+Thus \(K\) contains the graph pairs of \(e^{-H}\) applied to a total family.
+
+For clarity, density in Hilbert norm alone cannot finish this step.
+The fixed heat shift is symmetric and injective, hence has dense range.
+Commuting a further heat shift through it puts the graph pairs of the
+further shift of this dense range in \(K\). Boundedness of the shifted
+pair map gives these graph pairs on all of \(\Hil\). Let the further
+shift decrease to zero on \(\operatorname{Dom}H\) and use closedness
+of \(K\).
+\end{proof}
+\formal{\lean{RationalShifts}{column_converges}, \lean{EuclideanCore}{step_graph},
+\lean{HeatCore}{heat_core}, \lean{EuclideanCore}{sampled_graph},
+\lean{EuclideanEnergy}{graph_comparison}, \lean{EuclideanEnergy}{energy_reconstruction},
+\lean{GramGap}{quotient_tends}.}
+
+\subsection{An inequality on finite vectors}
+
+Write \(0\) for the empty sample, \(C_{st}=G(s,t)-G(s,0)G(0,t)\)
+and \(Q=1-\ketbra{\Om}\). Then \(C\) is the Gram matrix of the
+vacuum-subtracted columns \(Qv_s\).
+
+\begin{corollary}[Mass exclusion]\label{thm:mass}
+For \(b>0\) one has the equivalences
+\begin{align*}
+ E\{p\ne0:p^2<b^2\}=0
+ &\quad\Longleftrightarrow\quad E\{p:0<p^0<b\}=0\\
+ &\quad\Longleftrightarrow\quad A-bC\succeq 0 .
+\end{align*}
+The last inequality can be tested on all finite vectors with
+Gaussian-rational coefficients. For countably many species this is a
+countable family of tests.
+\end{corollary}
+
+\begin{proof}
+By the forward spectrum, any momentum in the open energy band has
+\(p^2<b^2\). A nonzero causal momentum with \(p^2<b^2\) can be boosted
+to positive energy less than \(b\). This includes the null case by
+a boost in the spatial direction of the momentum. The inverse images
+of the open energy band under such boosts cover the required part of
+the mass band and admit a countable subcover. Spectral covariance proves
+the converse. The second equivalence is
+\[
+                 \ip{u}{Hu}\ \ge\ b\norm{Qu}^2
+                   \quad (u\in\operatorname{Dom}H)
+\]
+tested first on the sampled graph core and then extended by graph
+convergence. Density of the Gaussian rationals applies to each finite
+quadratic form separately.
+\end{proof}
+\formal{\lean{MassBand}{mass_gap_iff}, \lean{GramGap}{gram_gap_iff},
+\lean{MassBand}{ComponentData.WightmanAxioms.gram_mass_iff},
+\lean{CountableMatrices}{countable_gap_iff}.}
+
+The endpoint is allowed. An atom at mass \(b\) passes this test, whereas
+any nonzero lightlike spectral component fails it. A vacuum-only theory
+passes every positive lower bound.
+
+\lead{A single positive time step}
+Fix \(h>0\). An equivalent criterion uses the matrix
+\[
+ C^{(h)}_{st}=\ip{Qv_s}{e^{-hH}Qv_t},\qquad
+                    e^{-hb}C-C^{(h)}\succeq 0 .
+\]
+Indeed the spectral theorem gives \(e^{-hH}\le e^{-hb}\) on
+\(\Om^\perp\) exactly when the open energy band has zero projection.
+Boundedness and totality allow one to test the inequality on the span
+of the vacuum-subtracted columns. The entries of \(C^{(h)}\) are
+connected reflected values with the right block advanced by \(h\).
+These points can lie outside the original windows. The derivative test
+above stays inside the windows. Both tests quantify over all finite
+linear combinations. One fixed finite submatrix need not suffice.
+\formal{\lean{HeatGap}{heat_gap_iff}, \lean{HeatGap}{norm_gap_iff},
+\lean{EuclideanGap}{sampled_gap_iff}, \lean{EuclideanGap}{reflected_iff}.}
+
+\subsection{An alternative using fixed scalar packets}
+
+At fixed kinematics there is another useful test. Let \(w\) run over
+component words made out of a determining family of translated shrinking
+bumps. More precisely, take a smooth normalized approximate identity
+with shrinking compact support and allow each of its members to be
+translated to every center in a fixed countable dense set. Choose
+the centers and scales independently at every insertion.
+For each compact smooth momentum test \(f\) supported in \(p^0<b\),
+form the joint packet \(K_{w,f}\) by smearing the translated block in
+\(w^*\tau_x w\) with the Fourier test for \(f\). The convention is chosen
+so that its value is \(\int f\,d\mu_{[w]}\). The test is
+\begin{equation}\label{eq:cut}
+                 D(K_{w,f})=f(0)\abs{D(w)}^2.
+\end{equation}
+Both sides are evaluations of the input hierarchy with fixed tests,
+followed on the right by a scalar operation. Before vacuum simplicity
+has been proved, the right side subtracts just the selected vacuum.
+
+For \(b>0\), (W1)--(W5) and~\eqref{eq:cut} for all these tests are
+equivalent to realization with a unique vacuum and mass exclusion at
+\(b\). Indeed, the spectral measure of \(Q[w]\) vanishes below \(b\).
+The selected words are total, so the entire spectral subspace below
+\(b\) is the vacuum line. This gives simplicity and hence clustering,
+as well as the open energy-band exclusion. Conversely both assertions
+follow from the spectral resolution of a gapped realization.
+The library also gives countable queries for the distribution axioms
+themselves when the species are countable. A query can include a limit.
+Countability alone supplies no decision procedure.
+\formal{\lean{ClusterTests}{samples}, \lean{ClusterTests}{samples_determine},
+\lean{GapCriterion}{Kinematics.isolated_iff}, \lean{GapCriterion}{gapped_iff},
+\lean{CountableAxioms}{countable_queries}, \lean{CountableAxioms}{admissible_iff}.}

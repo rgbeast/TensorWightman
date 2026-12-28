@@ -1,0 +1,230 @@
+\section{Finite estimates and limits of hierarchies}\label{sec:limits}
+
+At order cutoff \(N\) impose normalization, covariance, locality and
+the conserved spectrum through \(N\). Test (W2) on packet combinations
+whose individual degrees are at most \(\lfloor N/2\rfloor\). We call
+this a \emph{positive truncation}. Values above the cutoff may be
+padded by zero for storage. A positive truncation need not come with a
+positive extension to all orders. By weak convergence we mean convergence
+on each fixed ordered tuple and each fixed joint Schwartz test.
+
+\subsection{An estimator with finitely many readings}
+
+Let \(B\) assign a real number to each component word \(w\) of
+single-event smearings. At degree \(d\) consider the class of positive
+truncations through \(2d\) such that
+\begin{equation}\label{eq:capped}
+                \Rea D(w^*w)\le B(w)\qquad (|w|\le d).
+\end{equation}
+The envelope is common to the class and can depend on the entire word,
+including its tests.
+
+\begin{theorem}[Uniform finite estimation]\label{thm:estimate}
+Fix the windows, \(d,B\), a packet \(a\) of degree at most \(2d\), and
+\(\varepsilon>0\). There is a finite set \(J\) of balanced reflected
+readings and coefficients \(c_j\in\Q+i\Q\), independent of \(D\) in
+the class, such that if \(\abs{g_j-G_D(j)}\le\eta\) on \(J\), then
+\[
+        \left|D(a)-\sum_{j\in J} c_j g_j\right|
+                  <\varepsilon+\eta\sum_{j\in J}\abs{c_j}.
+\]
+\end{theorem}
+
+\begin{proof}
+At the target tuple take the span of the two-window tests at its chosen
+split, together with the common null tests of translation-invariant
+forward-spectral functionals. If this span were not dense, Hahn--Banach
+would give a nonzero continuous functional annihilating it. The null
+tests enforce invariance and spectral support, and
+Theorem~\ref{thm:split} then makes the functional zero.
+
+Cauchy--Schwarz for the truncated form gives a common bound on each
+product test by splitting its word into two parts of lengths at most
+\(d\). The product-to-joint bound and uniform boundedness on the
+Schwartz space give a continuous seminorm controlling the whole class
+at the given tuple. Approximate the desired test in this seminorm and
+drop the common null term. The phases are invertible. Each of the
+finitely many resulting readings is bounded on the class, so their
+coefficients can be rounded to Gaussian rationals within the remaining
+error budget. The last term follows from the triangle inequality.
+\end{proof}
+\formal{\lean{FiniteEstimator}{Capped}, \lean{ReflectedSpan}{reflected_dense},
+\lean{RationalEstimator}{rational_estimate}, \lean{RationalEstimator}{robust_estimate}.}
+
+The result is existential. In particular it supplies no upper bound on
+the amplification \(\sum\abs{c_j}\) as precision increases. It estimates
+a specified smeared observable. Related inverse problems bound spectral
+functionals by duality or moment methods~\cite{law,abb}. A finite list
+here does not certify emptiness of a spectral band.
+
+\subsection{Weak recovery and the order of limits}
+
+For a sequence \(D_j\) the diagonal bound through degree \(d\) means
+\(\sup_j\Rea D_j(w^*w)<\infty\) for every fixed word of length at most
+\(d\). The bound need not be uniform over words. For each nonempty left
+tuple choose once a rational reference configuration in its window and
+fix its first event to the reference value. Say that the \emph{pinned
+readings converge} if all remaining rational readings at the balanced
+splits converge, with no pin for an empty left tuple.
+
+\begin{theorem}[Fixed and increasing orders]\label{thm:growing}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A sequence of positive truncations through \(2d\) has a weak
+limit through \(2d\) if and only if the diagonal bound through \(d\)
+holds and the pinned readings converge through \(2d\). The limit is
+a positive truncation, unique through this order.
+\item Suppose that for every \(N\), the \(D_j\) are eventually
+positive truncations through \(N\). They have a weak limit satisfying
+(W1)--(W5) if and only if the diagonal bounds and convergence of
+pinned readings hold at all orders.
+\item In (ii), for a Wightman limit add the following condition. Take
+any two window packets \(a,b\) from rational points for the same list
+of components and put
+\[
+  \Delta_{j,k}=D_j(a^*\tau_{k e} b)
+                   -\overline{D_j(a)}D_j(b).
+\]
+For every \(\varepsilon>0\) require
+\begin{equation}\label{eq:frequent}
+  \exists K\ \ \forall k\ge K\ \ \forall j_0\ \ \exists j\ge j_0
+                  \quad\abs{\Delta_{j,k}}<\varepsilon .
+\end{equation}
+\end{enumerate}
+These criteria require no countability assumption on \(S\).
+\end{theorem}
+
+\begin{proof}
+The diagonal bounds and positivity control every product through the
+relevant order. The same passage to a continuous seminorm as in
+Theorem~\ref{thm:estimate} makes a pointwise ultrafilter limit a
+continuous functional. Each finite law passes to the limit. In particular
+there is no loss of mixed positivity. Any two limits along finer
+ultrafilters have the same reflected readings because those are fixed
+joint tests. Theorem~\ref{thm:split}, with the selected first events
+pinned, identifies the limits. Were there a failure of convergence at
+some test, the stages outside a neighborhood of the common limit could
+be included in a finer ultrafilter, a contradiction.
+
+In (ii) apply the same reasoning eventually at each fixed degree.
+Uniqueness makes the resulting finite limits compatible. Conversely
+a convergent numerical sequence is bounded, so weak convergence implies
+the diagonal bounds, including its finitely many initial terms, and
+implies convergence at the selected readings.
+
+With weak convergence, for fixed \(k\) the defect has a limit
+\(\Delta_k\). Condition~\eqref{eq:frequent} implies
+\(\abs{\Delta_k}\le\varepsilon\) for all sufficiently large \(k\).
+Conversely \(\Delta_k\to0\) permits using \(\varepsilon/2\) before
+passing to sufficiently late stages at fixed \(k\). The window form of
+clustering in Theorem~\ref{thm:analytic} proves (iii).
+\end{proof}
+\formal{\lean{TruncatedAxioms}{Truncated}, \lean{FixedOrders}{fixed_balanced_iff},
+\lean{FixedTails}{determination}, \lean{FixedTails}{sequence_iff},
+\lean{GrowingCluster}{WeakLimit.cluster_iff}.}
+
+The order of the quantifiers in~\eqref{eq:frequent} is essential. For
+example, the numbers \(\delta_{j,k}=\exp(-k/(j+1))\) decay in \(k\)
+at each stage but tend to one in \(j\) at each fixed separation. This
+example illustrates the limit issue without any claim to realize such
+numbers by fields.
+
+\subsection{Filters and a second choice of observations}
+
+For a nontrivial filter \(\mathcal L\) replace increasing availability by
+eventual availability of each truncation. Use the tail assumption
+\begin{equation}\label{eq:tail}
+ \forall d\ \exists S_d\in\mathcal L\ \forall w,\ |w|\le d
+ \ \Longrightarrow\ \exists C_w\ \forall j\in S_d,\quad
+                       \Rea D_j(w^*w)\le C_w .
+\end{equation}
+The set \(S_d\) is chosen before the word. For a general filter even a
+convergent net need not have globally bounded range. The tail condition
+is used as a hypothesis in the following statement.
+
+\begin{proposition}\label{thm:shape-limits}
+Under these growth and tail assumptions, each finer ultrafilter has a
+weak kinematic limit. A unique weak kinematic limit along \(\mathcal L\)
+is equivalent to convergence of the readings for any one fixed choice
+of either of the following families.
+\begin{enumerate}
+\item Pinned reflected readings for one split covering each order.
+\item Products of independent translates of a single Schwartz test of
+nowhere zero Fourier response, with centers in the intersection of a
+fixed nonempty open set and a fixed dense set.
+\end{enumerate}
+In either case, a Wightman limit is equivalent to these convergence
+conditions for the chosen family together with the filter version of
+\eqref{eq:frequent}, in which the good stages at fixed \(k\) must meet
+every member of \(\mathcal L\).
+\end{proposition}
+
+\begin{proof}
+Tail control gives a common seminorm on the relevant restricted
+family. Each finer ultrafilter yields a kinematic candidate as above.
+All candidates agree by Theorem~\ref{thm:split} or
+Theorem~\ref{thm:shape}, respectively. For the latter, kinematics of
+the candidates supplies the required analytic coefficients. The cluster
+argument takes the limit at each fixed displacement, just as for
+sequences. Without convergence of observations, a sufficient way to
+pass cluster control to every finer ultrafilter is to require eventual
+smallness in \(j\) at each sufficiently large fixed \(k\).
+\end{proof}
+\formal{\lean{GrowingOrders}{DiagonalTail}.
+Pinned readings \lean{FixedTails}{ultra_of_le}, \lean{FixedTails}{reconstruction},
+\lean{FixedTails}{clustered}. Translates \lean{ShapeLimits}{kinematic},
+\lean{ShapeLimits}{reconstruction}.}
+
+\subsection{Analytic truncations and a common gap}
+
+For growing analytic input, use the functions of
+Theorem~\ref{thm:analytic} through the available order \(N_j\), pad by
+zero above it, and test positivity only through word degree
+\(\lfloor N_j/2\rfloor\). Omit clustering at the individual stages.
+Suppose \(N_j\to\infty\). A weak limit of the resulting boundaries equal
+to the kernels of an operator system exists if and only if the following
+three conditions hold. At each fixed tuple there is a common short-ray
+bound~\eqref{eq:short} for the sequence. All unpinned balanced readings
+converge. Finally the analytic version of~\eqref{eq:frequent} holds
+for the reflected pairs of a common tuple. Indeed the ray condition is
+equivalent to pointwise boundedness of the represented boundaries, and
+the other tests pass through the representation. For a sequence the
+boundedness follows in the reverse direction from convergence.
+
+For a fixed order, locally bounded holomorphic families with convergence
+on the balanced windows already have locally uniform interior limits,
+including first derivatives. Normal-family compactness and uniqueness
+on the Wick patch give this conclusion. Estimates at the real boundary
+are additional information.
+\formal{\lean{AnalyticTruncation}{truncation_iff},
+\lean{AnalyticSystems}{Stages.system_iff}, \lean{WickIdentity}{windows_unique},
+\lean{AnalyticConvergence}{balanced_limits_iff},
+\lean{AnalyticConvergence}{InteriorLimit.derivative},
+\lean{AnalyticTarget}{weak_target_iff}.}
+
+\begin{proposition}[A common positive lower bound]\label{thm:gapped}
+If a sequence converges weakly on joint tests and eventually consists
+of Wightman hierarchies with a common mass exclusion \(b>0\), the limit
+has both properties. For countably many species, if every stage has
+these properties and the diagonal bounds hold at all degrees, a common
+weakly convergent subsequence exists. A sufficient additional condition
+for a nontrivial limit is that for one fixed word \(w\),
+\[
+          D_j(w^*w)-\abs{D_j(w)}^2\ge c>0
+          \qquad\text{eventually}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first five laws pass to the limit. Pass the fixed-packet
+identities~\eqref{eq:cut} to the limit as well. Those identities supply
+both the lower bound and simplicity of the vacuum, so no exchange of
+a weak limit with a large-distance limit is needed. For the subsequence,
+positivity and the diagonal bounds give equicontinuity at every tuple.
+Extract one subsequence on a countable determining family of tests for
+all tuples and extend by equicontinuity. The displayed variance passes
+to the limit and gives a nonzero vector in \(\Om^\perp\). Local cyclicity
+then gives a nontrivial excitation in every nonempty open region.
+\end{proof}
+\formal{\lean{WeakLimit}{mass_bound}, \lean{Compactness}{ProductBounds.compactness},
+\lean{GappedLimits}{gapped_subsequence}, \lean{GappedLimits}{gapped_nontrivial}.}

@@ -1,0 +1,98 @@
+% Build with paper/build.sh. The script resolves theorem links before typesetting.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=24mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{Lato}
+\setmonofont[Scale=.80]{DejaVu Sans Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{xcolor,fancyhdr,booktabs,tabularx,enumitem,needspace,titlesec}
+\definecolor{ink}{HTML}{142D43}
+\definecolor{quiet}{HTML}{435967}
+\definecolor{teal}{HTML}{006760}
+\definecolor{rulecolor}{HTML}{AAC4C8}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Tensor Wightman reconstruction and determination from reflected data in Lean},
+ pdfauthor={Grigory I. Rubtsov},
+ pdfsubject={Reconstruction, spectral tests and weak limits for mixed bosonic tensor fields},
+ pdfkeywords={axiomatic quantum field theory, Wightman distributions, tensor fields, reflection positivity, Lean}}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}Tensor Wightman reconstruction}
+\fancyhead[R]{\sffamily\small\color{quiet}Grigory I. Rubtsov}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}\href{https://github.com/rgbeast/TensorWightman/tree/v1.0.0}{TensorWightman v1.0.0}\hspace{1em}\textperiodcentered\hspace{1em}Lean 4.35.0}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrule}{\color{rulecolor}\hrule height .45pt}
+\renewcommand{\footrule}{\color{rulecolor}\hrule height .45pt\vspace{2mm}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{teal}{\thesubsection}}{.8em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .6ex minus .4ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .6ex minus .4ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.7pt plus .4pt}
+\setlength{\emergencystretch}{2.8em}
+\setlist{leftmargin=*,topsep=.5ex,itemsep=.4ex,parsep=.25ex}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.045}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{research}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Om}{\Omega}
+\newcommand{\ii}{\mathbf i}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\Vf}{\overline V_+}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ketbra}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ts}{\otimes}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\graph}{\operatorname{graph}}
+\newcommand{\impart}{\operatorname{Im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\PC}{\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-141}{Physics Commons PC-141}}
+\newcommand{\repo}[2]{\href{https://github.com/rgbeast/TensorWightman/blob/v1.0.0/#1}{#2}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\input{destinations.tex}
+\newcommand{\lean}[2]{\href{\csname dest:#1:#2\endcsname}{\src{#2}}}
+\newcommand{\adapter}[2]{\lean{#1}{#2}}
+\newcommand{\formal}[1]{\par\nobreak\begingroup\small\sffamily\raggedright\interlinepenalty=10000
+ \setlength{\parindent}{0pt}\textcolor{teal}{\textbf{Lean}}\enspace #1\par\endgroup\smallskip}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{ink}#1.}\enspace}
+\begin{document}
+\input{introduction}
+\input{reconstruction}
+\input{tubes}
+\input{reflection}
+\input{probes}
+\input{energy}
+\input{limits}
+\input{existence}
+\input{scalar}
+\input{verification}
+\input{references}
+\end{document}

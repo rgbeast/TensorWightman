@@ -1,0 +1,156 @@
+\section{Comparison with the scalar OSReconstruction records}\label{sec:scalar}
+
+Consider a single Hermitian field of rank zero in three spatial
+dimensions. At each order there is just one component tuple. Denote by
+\(\mathcal T\) the operation of transporting a scalar hierarchy from
+time-first to time-last coordinates and assigning it to these tuples.
+Here \mbox{\src{WightmanFunctions 3}} denotes the production
+distribution record of the pinned OSReconstruction release~\cite{oslean}.
+Its verification package also has a separate comparator record
+\mbox{\src{OSReconstructionAudit.Wightman 3}}. The digit \(3\) counts spatial
+coordinates.
+
+\begin{theorem}[Exact scalar range]\label{thm:scalar}
+The comparator and production records are each equivalent, with values
+preserved at every order, to the time-first scalar distribution data of
+TensorWightman. For a one-species rank-zero hierarchy \(D\),
+\[
+ D\text{ satisfies (W1)--(W6)}
+ \quad\Longleftrightarrow\quad
+ \exists\, Z:\text{\src{WightmanFunctions 3}},\qquad
+                \mathcal T(Z.W)=D .
+\]
+The time-first round trip recovers \(Z.W\) on every joint Schwartz
+test, including order zero. In particular each such \(Z\) has an
+operator realization in the sense of Theorem~\ref{thm:reconstruction}.
+\end{theorem}
+
+\begin{proof}
+We describe the conversions that carry mathematical content.
+The time permutation preserves volume. Normalization on the zero-event
+space gives \(W_0(f)=f(0)\). Reversal and conjugation in the finite
+Borchers sums give the same involution as for packets. Hermiticity
+makes the quadratic form real, so positivity of its real part is
+equivalent to (W2). One groups terms of the same degree to pass from
+arbitrary finite lists to sequences with one test in each degree.
+Conversely the sequence pairing is a special finite list.
+
+For \(n+1\) events use the successive differences \(\xi_j=x_{j+1}-x_j\)
+and the reduced test
+\begin{equation}\label{eq:reduced}
+ (R_nf)(\xi)=\int_M f(a,a+\xi_1,\ldots,a+\xi_1+\cdots+\xi_n)\,da .
+\end{equation}
+Translation invariance is equivalent to factorization through \(R_n\)
+by a unique reduced functional. In Fourier space the reduction is a
+restriction to zero total momentum with a continuous right inverse.
+This also verifies the basepoint integral in~\eqref{eq:reduced}. In
+time-first coordinates the scalar quadratic form is
+\(-t^2+\abs{\mathbf x}^2\). The wave number for the physical phase is
+\((p^0,-\mathbf p)/(2\pi)\), with the inverse or forward transform chosen
+according to the test being transported. Thus the product cone for the
+reduced spectrum agrees with the suffix condition. The rank-zero
+covariance law is the inverse Lorentz pullback.
+
+The scalar support test requires vanishing of a frequency test wherever
+all momenta are future causal. Its closed support can meet the boundary
+of that cone. Likewise in the local exchange test the function can
+vanish at every nonspacelike pair while its support touches the light
+cone. In both cases the forbidden closed set is the closure of its
+interior. Every derivative of the smooth test vanishes on this set.
+Cutoff approximation using this flatness gives the compact support
+formulation, and continuity passes the resulting identity to the
+original test.
+
+The scalar absolute tube includes the initial increment from zero.
+For positive order it is contained in the difference tube. The reduced
+spectrum supplies a canonical representative, polynomial growth
+uniform on compact sets of heights and the weak Schwartz boundary on
+every allowed ray. This constructs the analytic witness in the reverse
+record conversion. Finally the uniform large-spatial-translation
+cluster law and the spacelike-ray law agree in the presence of the
+other axioms, by the escape limit proved in
+Section~\ref{sec:reconstruction} and the diagonal vacuum test.
+
+These steps give the internal equivalence. The optional comparison
+identifies the relations expressing the products, test reduction,
+Fourier transform, tubes, symmetry and limits in the actual comparator
+definitions. Composing with the upstream conversion to and from the
+production record gives the two inverse maps. Equality of the raw
+values before the coordinate change is definitional in both directions.
+\end{proof}
+\formal{Library \lean{ScalarComparison}{ReducedSupport.analyticity},
+\lean{ScalarComparison}{wightman_rank_zero_iff}.
+Comparator \adapter{OSComparison}{basepoint}, \adapter{OSComparison}{frequency},
+\adapter{OSComparison}{spectrum}, \adapter{OSComparison}{equiv}.
+Production \adapter{OSProduction}{equiv}, \adapter{OSProduction}{values},
+\adapter{OSProduction}{exact_range}, \adapter{OSProduction}{operators}.}
+
+\subsection{Wick pairings and actual integrals}
+
+There is a subtlety in comparing integral specifications. In Lean a
+total integral can return zero when integrability fails. Ohta~\cite{ohta}
+analyzed this issue for a different Yang--Mills formulation. We check
+directly what the scalar Wick pairing in~\cite{oslean} implies.
+
+\begin{proposition}[Local uniqueness and integrability]\label{thm:integrals}
+At each arity, two scalar Wick pairings agreeing on compact Euclidean
+tests in one nonempty open patch of strictly increasing positive times
+have the same tube kernel there and throughout the absolute forward
+tube, and the same boundary functional. In particular a Wick mate of
+a fixed Schwinger family is unique as a distribution family.
+
+For a Wightman record and a Schwinger family linear at each arity,
+existence of a Wick pairing is equivalent to existence of one with
+integrable products on all permitted horizontal slices against every
+Schwartz test and in the Euclidean integral against every allowed
+zero-diagonal test.
+\end{proposition}
+
+\begin{proof}
+Compact tests in the patch vanish to all orders on the diagonals.
+The kernels are continuous there, so their products with these tests
+are integrable. Separation by smooth tests gives equality first almost
+everywhere and then everywhere on the patch. Its Wick image is open
+in a maximal totally real subspace. Holomorphic uniqueness gives
+equality throughout the tube. The boundary limits then coincide. This
+part only requires the pairing identities and holomorphy.
+
+For a Wightman record, recognition from the boundary identifies a Wick
+witness on the forward tube with the canonical representative.
+Polynomial growth on each horizontal slice yields integrability
+against every Schwartz test. For the full Euclidean integral fix an
+arity at which the Schwinger functional \(S_n\) is nonzero. If
+\(S_n(f)\ne0\), the integral cannot have its default value and its
+integrand is integrable. If \(S_n(f)=0\), choose \(g\) with \(S_n(g)\ne0\)
+and subtract the two integrable products for \(f+g\) and \(g\).
+At an identically zero arity apply the local uniqueness argument to
+the zero witness, then choose the zero representative everywhere.
+Values of an arbitrary earlier witness outside the tube need not survive
+this last choice.
+\end{proof}
+\formal{\adapter{OSBoundary}{paired_patch_unique},
+\adapter{OSBoundary}{wick_unique_of_pair}, \adapter{OSBoundary}{BoundaryOf.recognized},
+\adapter{OSBoundary}{integrable_pair_iff}, \adapter{OSBoundary}{osii_reduction}.}
+
+\subsection{Scope of the comparison}
+
+The checked equivalence concerns Wightman distributions. It gives no
+identification of a separately defined upstream operator record with
+our operator system. The optional modules also compose with the
+upstream forward proposition under its arity-dependent growth condition,
+the OS II proposition under its original growth condition, and the
+reverse proposition. Each proposition is an explicit argument in its
+composition. The OS II comparison retains output growth and uniqueness
+of the distribution family. The two forward growth predicates must be
+kept distinct. The independent check of these modules does not replay
+the complete upstream proofs of those three propositions.
+
+A tensor Euclidean reconstruction would have to control the mixed
+kernels and continue the polarization action as well as the spacetime
+arguments. Even one component of a tensor that mixes under rotations
+need not satisfy the scalar invariance law. Neither a collection of
+scalar conversions nor uniqueness of the Wick mate proves these
+hypotheses. The analytic reconstruction theorem specifies one possible
+target for such a derivation.
+\formal{\adapter{OSComparison}{forward}, \adapter{OSComparison}{forward_osii},
+\adapter{OSComparison}{reverse}.}

@@ -1,0 +1,6 @@
+.lake/
+.work/
+__pycache__/
+*.pyc
+*.olean
+*.ilean

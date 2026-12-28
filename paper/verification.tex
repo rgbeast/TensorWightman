@@ -1,0 +1,146 @@
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+\subsection{What is checked}
+
+The public release is
+\href{https://github.com/rgbeast/TensorWightman/tree/v1.0.0}{\src{rgbeast/TensorWightman}, tag \src{v1.0.0}}.
+The library uses Lean 4.35.0~\cite{lean} and Mathlib~\cite{mathlib} at
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{\src{56a005855ea1}}.
+The root import is \src{TensorWightman}. The public theorems use several
+levels of description. In \src{OperatorTheory},
+\lean{OperatorDistributions}{realization_iff} uses a common-domain field
+system. In \src{ComponentData}, \lean{WightmanAxioms}{realization_iff}
+uses the internal vacuum model. The distinction is relevant when deciding
+which objects a user must supply.
+
+The main checker reads the full compiled declarations, including private
+proof bodies. It starts a kernel environment with the external dependencies
+and replays the safe project declarations without preloading the library.
+It rejects project axioms, incomplete proofs and dependencies on skipped
+declarations. It then traverses constants used in both types and values
+through the imported environment. The axioms found are
+\src{propext}, \src{Classical.choice} and \src{Quot.sound}.
+The checker separately confirms named endpoints and selected requirements
+on their dependencies. For example, it checks that the local control
+measure proof uses the local totality and one-field tests, and that the
+analytic and packet results are linked to their component lemmas.
+These checks complement inspection of the hypotheses.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Library & Scalar comparison\\
+\midrule
+Project modules & 299 & 3\\
+Safe project declarations replayed & 9\,032 & 90\\
+Of which theorem declarations & 6\,438 & 78\\
+Unsafe or partial declarations excluded & 18 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts include auxiliary and generated declarations. The library
+check covers 901 explicitly named theorems, 121 groups of dependency
+requirements and ten separately compiled examples. The 18 omitted
+declarations are unused by the replayed safe declarations. This is a
+replay with the Lean kernel. It relies on the pinned compiler and
+imported mathematical environment. It cannot certify that any informal
+interpretation of the formal types is the intended one.
+
+\subsection{Reproducing the results}
+
+The default library has no dependency on an application, an external
+OS project or a local source archive. With the pinned toolchain, Git,
+Lake and Python 3.10 or newer, run from a clean checkout
+\begin{verbatim}
+lake exe cache get
+lake build TensorWightman
+python3 -B verification/verify.py --match
+\end{verbatim}
+The last command builds its own project objects using the prepared
+dependency objects. It compares the results and source digest with the
+\repo{verification/checks.txt}{library report}. For the optional
+comparison after that run, use
+\begin{verbatim}
+python3 -B comparison/check.py --fetch --resume --match
+\end{verbatim}
+The \repo{comparison/sources.tsv}{manifest} pins 39 unmodified files
+by commit and SHA-256, including 23 from
+\href{https://github.com/mrdouglasny/gaussian-field/tree/e28a381288f0c6cdd275f9fd84cfb1b20feea957}{\src{gaussian-field}}.
+The pinned OS distribution specifies Lean 4.35.0-rc4. This comparison
+checks the selected sources on the stable toolchain used here.
+It replays the three comparison modules with 347 additional reachable
+external declarations and checks the full axiom closure. See the
+\repo{comparison/checks.txt}{comparison report} and
+\repo{comparison/README.md}{its scope and instructions}.
+All third-party sources stay outside the library import graph.
+
+\Needspace{12\baselineskip}
+\subsection{From the theorem to a Lean client}
+
+An example in \repo{examples/Standard.lean}{\src{Standard.lean}}
+asks for the operator realization without specifying its Hilbert space.
+After opening the namespaces in that file, the proof is a single
+application of the public theorem.
+\begin{verbatim}
+variable {Tag : Type} {r : Tag → ℕ} {D : Kernels r}
+
+example : WightmanAxioms D ↔ ∃ X : System r, X.Matches D :=
+  OperatorTheory.realization_iff D
+\end{verbatim}
+Here \src{r} can vary across the species. The existential quantifier
+binds the Hilbert space through \src{System}. The predicate
+\src{Matches} only tests products, as in~\eqref{eq:match}. For a
+proof that uses values on arbitrary joint tests one can instead use
+\lean{WightmanAxioms}{joint_recovery} on the canonical reconstruction.
+
+The following files are checked as separate users of the library. Each
+entry links to the full example, including its hypotheses.
+
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{.98\linewidth}{@{}lX@{}}
+\toprule
+File & Question addressed\\
+\midrule
+\repo{examples/Standard.lean}{\src{Standard.lean}} & Which data can the operator construction recover?\\
+\repo{examples/Multiplet.lean}{\src{Multiplet.lean}} & How do fields of three ranks enter one hierarchy?\\
+\repo{examples/Packets.lean}{\src{Packets.lean}} & On which domain is the translation commutator valid?\\
+\repo{examples/Analytic.lean}{\src{Analytic.lean}} & What suffices to construct a spectral boundary?\\
+\repo{examples/Euclidean.lean}{\src{Euclidean.lean}} & How can one read energy information from a table?\\
+\repo{examples/Finite.lean}{\src{Finite.lean}} & Which estimates survive noise in finitely many entries?\\
+\repo{examples/LocalData.lean}{\src{LocalData.lean}} & Which local observations detect spectral null sets?\\
+\repo{examples/Limits.lean}{\src{Limits.lean}} & When does a weak limit have an operator realization?\\
+\repo{examples/Existence.lean}{\src{Existence.lean}} & How can a finite trial rule out a completion?\\
+\repo{examples/Scalar.lean}{\src{Scalar.lean}} & How are the time-first scalar conventions recovered?\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+\subsection{Consequences and open questions}
+
+The formalization separates three uses of limited data. A determining
+window identifies an existing hierarchy. A uniform diagonal bound permits
+finite approximation of a smeared observable. A common envelope and
+cluster schedule permit an existence criterion even when no hierarchy
+is given. None of these implications estimates the cost of inverting
+analytic continuation from noisy measurements. Obtaining effective
+bounds for particular physical families is a separate question.
+
+For continuum gauge theory one still has to supply the physical
+gauge-invariant hierarchy, its nontriviality and the additional dynamical
+information needed for a positive gap. For Euclidean tensor data the
+first open step in this approach is to derive the mixed analytic input
+of Theorem~\ref{thm:analytic}. This includes the growth estimates, the
+correct Lorentz transformation of polarizations and the weak local jump.
+
+\lead{Provenance and assistance}
+The field construction grew out of the author's PC-141 work. The scalar
+specification of OSReconstruction informed the comparison of axioms
+and coordinate conventions. The separate comparison explicitly uses
+the upstream definitions and their record conversion. OpenAI Codex
+assisted with mathematical development, Lean proofs, testing, literature
+review and manuscript preparation. The
+\repo{PROVENANCE.md}{source history} identifies the contributions and
+dependencies.

@@ -1,0 +1,280 @@
+\section{Reflected data and mixed subsystems}\label{sec:reflection}
+
+\subsection{The readings}
+
+Write \(\xi=(t,\mathbf x)\) for an event in Euclidean coordinates,
+\(\theta\xi=(-t,\mathbf x)\) and \(w\xi=(it,\mathbf x)\) for its
+time reflection and Wick point. For each component list \(\ii\in I^n\),
+choose a nonempty open window \(V_{\ii}\) inside
+\(0<t_1<\cdots<t_n\). Use the unique zero-event configuration for the
+empty list. A sample \(s=(\ii,\xi)\) has every coordinate of \(\xi\)
+rational in this window. Write \(|s|=n\), and let
+\(\omega(\ii)=i^{h(\ii)}\), where \(h(\ii)\) counts all tensor time indices.
+For \(t=(\jj,\eta)\) put
+\[
+ \xi^\theta=(\theta\xi_n,\ldots,\theta\xi_1),\qquad
+ P(s,t)=(\xi^\theta,\eta),\qquad
+ G_D(s,t)=\overline{\omega(\ii)}\,\omega(\jj)\,
+ K_{D_{\ii^{\rm rev}\jj}}\big(wP(s,t)\big).
+\]
+Here \(K\) denotes the kernel on the difference tube. For a
+translation-invariant functional with forward suffix support
+(\(q_k\in\Vf\) at every slot, in the notation of~\eqref{eq:cone}),
+the same reading can be formed by applying it to a fixed joint Schwartz test
+\(L_{s,t}\) with the indicated phase. In particular the reading is linear
+in the input functional. Before imposing positivity we shall use the
+word \emph{reading} without implying a Hilbert space interpretation.
+
+For a Wightman hierarchy \(G_D(s,t)=\ip{v_s}{v_t}\) in the reconstructed
+Hilbert space. Each \(v_s\) is obtained by applying a joint damped test
+to the vacuum with the Wick phase. Taking the adjoint reverses the order
+and conjugates the phase, which explains both operations in \(G_D\).
+The empty column is the vacuum. The Schwinger point functions are real
+analytic at pairwise distinct events, including ties in time with
+distinct spatial positions. The library proves permutation and
+translation laws and covariance under the specified time--space plane
+rotations, acting also on polarizations. Time and spatial reflection
+positivity hold on simple configurations in the respective open
+half-spaces. These pointwise statements do not construct a Euclidean
+distribution across coincidence sets.
+\formal{\lean{Example}{analytic}, \lean{Example}{symmetric}, \lean{Example}{rotate},
+\lean{Example}{time_positive}, \lean{Example}{spatial_positive},
+\lean{AnalyticSamples}{Represents.entry_eq}.}
+
+\subsection{One split at each order}
+
+\begin{theorem}[Identification and a fixed insertion]\label{thm:split}
+Suppose that two families are invariant under common translations and
+have forward suffix support through order \(N\). For every
+\(0\le\ell\le N\) choose one split \(n+m=\ell\). Equality of all readings
+of these sizes, for every pair of label lists and all rational points
+of their chosen windows, is equivalent to equality on all joint tests
+through order \(N\).
+
+If \(n>0\), choose any one left slot and fix it to the four-vector of
+that slot at any point of the left window. This four-vector need not be
+rational. Equality on all remaining rational coordinates for which the
+pinned configuration belongs to the window still suffices.
+\end{theorem}
+
+\begin{proof}
+At the given order, every label list occurs as a reversed left list
+followed by a right list. The polarization phase is nonzero. At real
+positive times the reflected join is a linear homeomorphism in the
+absolute event coordinates. The corresponding map in relative
+increments can lose an open direction, since the damped test fixes the
+first increment. To remove it, note that translation invariance gives
+invariance of the momentum functional under every character of total
+momentum. It therefore factors through restriction to \(q_1=0\).
+Equivalently the choice of the common basepoint drops out. This is where
+the distinction following~\eqref{eq:cone} matters.
+
+Without pinning, density of rational points and continuity give equality
+on an open reflected join. With a pin, first pass to all real points
+of the pinned slice by continuity. For configurations close to that
+slice translate the whole reflected join to restore the prescribed
+left event. The compensating translation depends continuously on the
+event and can be kept small enough to remain in both windows. Invariance
+again gives equality on an open set. Only one freely translated
+four-vector has been removed.
+
+A common shift puts the open patch into the positive ordered chamber.
+The Wick image is open in a totally real form of maximal dimension.
+Analytic uniqueness gives equality in the tube, and the weak boundary
+recovers the original joint functionals. Conversely equal functionals
+agree on every \(L_{s,t}\). At order zero the statement simply compares
+the two empty values.
+\end{proof}
+\formal{\lean{ReflectedGerm}{anchored_germ_injective},
+\lean{ReflectedGerm}{reflected_injective}, \lean{FixedInsertion}{pinned_injective},
+\lean{KinematicGram}{Kinematics.balanced_iff}, \lean{FixedOrders}{fixed_determine}.}
+
+The balanced choice \((\lfloor\ell/2\rfloor,\lceil\ell/2\rceil)\)
+minimizes the larger block length for a given total degree. A different
+choice is the vacuum row \((0,\ell)\). These are exact-data statements.
+Even for a single fixed positive order the specified set of samples is
+generally infinite.
+
+\begin{corollary}[The degree rectangle]\label{thm:rectangle}
+For two Wightman hierarchies, equality of the reflected matrices on
+\(|s|,|t|\le d\) is equivalent to equality of joint distributions through
+order \(2d\). It transfers exact identities of compactly smeared local
+polynomials of degree at most \(d\), also between polynomial states.
+\end{corollary}
+
+\begin{proof}
+The rectangle contains the balanced splits. Conversely no entry in it
+uses a higher degree. For a polynomial \(A\) as in the statement,
+\(\norm{A\Om}^2\) involves at most \(2d\) fields. If it is zero, choose
+a nonempty open region spacelike to the compact supports of all the
+letters. By locality, \(A\) kills every polynomial on the vacuum in
+that region. These vectors are total by local cyclicity
+(Section~\ref{sec:probes}). Applying the formal adjoint to any
+polynomial bra proves vanishing between arbitrary polynomial states.
+This implication uses exact zero and compact localization.
+\end{proof}
+\formal{\lean{FiniteGram}{gram_through_iff}, \lean{FiniteGram}{gram_identities},
+\lean{ReehSchlieder}{Spectrum.separating}.}
+
+\subsection{From a reflected matrix to positivity}
+
+\begin{proposition}\label{thm:positive}
+Assume translation invariance and the spectral constraint~\eqref{eq:cone}
+through order \(2d\). Packet positivity for degrees at most \(d\) is
+equivalent to positive semidefiniteness of the entire reflected matrix
+on degrees at most \(d\). It suffices to test each finite quadratic form
+on coefficients in \(\Q+i\Q\), requiring a real nonnegative value.
+\end{proposition}
+
+\begin{proof}
+One implication follows by substituting the damped tests and multiplying
+the columns by their phases. For the other, use the following density
+argument at a fixed degree and label list. Call a test silent if
+its frequency representative has zero germ on the relevant suffix cone.
+The span of the damped tests in one rational window together with the
+silent tests is dense in the joint Schwartz space. Otherwise a
+continuous functional separating that span would have the prescribed
+suffix support and vanish at every window point. Analytic uniqueness
+and the weak boundary would force it to vanish identically.
+
+The two-block form vanishes on the silent terms on either side by
+the spectral constraints for the joined list and conservation. In
+particular any sequence of finite window combinations approximating a
+packet modulo such terms has a Cauchy sequence of vectors in the positive
+Gram space. Indeed its squared differences are given by the continuous
+two-block form on the differences of the approximants. The same estimate
+gives independence of the approximation. Pair the limits to recover the
+original form on arbitrary packets. The finite quadratic tests extend
+from Gaussian rationals by continuity.
+\end{proof}
+\formal{\lean{WindowDensity}{Silent}, \lean{WindowDensity}{Window.dense},
+\lean{ReflectionPositive}{reflection_through_iff},
+\lean{ReflectionPositive}{full_reflection_iff}, \lean{CountableMatrices}{matrix_countable}.}
+
+Glaser's Theorem A~\cite{glaser} propagates positivity of analytic
+matrix kernels from a real open part. Here the density step relates
+a rational reflected matrix to positivity on joint Schwartz packets
+at finite order. Proposition~\ref{thm:positive} uses cross terms at every
+pair of allowed degrees. A single split in Theorem~\ref{thm:split} identifies an already
+specified functional. That theorem supplies no positivity check on a
+partial matrix by itself.
+
+\subsection{Reconstruction from holomorphic functions}
+
+We can now specify an input with neither boundary distributions nor
+operators. For each ordered \(\ii\) let \(F_{\ii}\) be a function on the
+difference tube. Use \(G_F\) for the reflected matrix defined by the
+same formula as \(G_D\) with \(F\) in place of \(K_D\).
+
+\begin{theorem}[Analytic reconstruction]\label{thm:analytic}
+The following conditions are equivalent to the existence of a unique
+Wightman hierarchy represented by \(F\) on the difference tubes.
+\begin{enumerate}
+\item Each \(F_{\ii}\) is holomorphic and satisfies
+\eqref{eq:regular}--\eqref{eq:far} for a short direction and constants
+which may depend on the tuple. The empty value is one.
+\item The real affine Poincaré group acts by the complexified linear
+map and real translation on the arguments, with the component matrices
+of (W3). In formulas,
+\(F_{\ii}(z)=\sum_{\jj}\left(\prod_k R_{j_k i_k}(\Lambda)\right)
+ F_{\jj}(gz)\).
+\item At every order \(n\ge 2\) choose one admissible \(y\) for all
+tuples, adjacent exchanges \(\sigma\) and tests at that order. Require
+\[
+ \lim_{s\downarrow0}\int
+   \big(F_{\ii}(x+isy)f(x)
+     -F_{\ii\circ\sigma}(x+isy)f(x\circ\sigma)\big)\,dx=0
+\]
+whenever \(f\) is Schwartz and vanishes unless the exchanged real
+pair is spacelike.
+\item The Gaussian-rational quadratic tests of
+Proposition~\ref{thm:positive} hold for \(G_F\) at every degree.
+\item For every tuple \(\ii\) and every two rational points \(\xi,\eta\)
+of its window, displace the second block by \(k e\), where \(e\) is the
+first spatial unit vector. As \(k\in\N\) tends to infinity,
+\[
+ F_{\ii^{\rm rev}\ii}\big(w(\xi^\theta,\eta+k e)\big)
+       \longrightarrow \overline{F_{\ii}(w\xi)} F_{\ii}(w\eta).
+\]
+\end{enumerate}
+After these tests hold, the windows may be replaced by any other such
+windows. The hierarchy has the operator realization of
+Theorem~\ref{thm:reconstruction} on the packet domain.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:ray} separately to each component tuple, including
+the empty one. The weak boundary is independent of direction.
+Changing variables in the boundary pairing proves (W3), hence translation
+invariance. The two terms in the jump use the same imaginary displacement.
+Their weak limits give (W4). The reverse implication uses localization
+and cutoffs to pass from compact support inside the exchange region to
+the indicated pointwise vanishing condition. Proposition~\ref{thm:positive}
+gives (W2). The phases cancel in condition 5. For a fixed label tuple,
+density in each slot of the two-block pairing transfers the factorization
+limit from window points to diagonal packets. The uniform bound needed
+for this passage follows by Cauchy--Schwarz and translation invariance.
+The spacelike limit in the kinematic representation is the projection
+onto the translation-fixed subspace, by the argument in
+Section~\ref{sec:reconstruction}. The diagonal tests force that projection
+to equal the vacuum projection, which gives (W6). Conversely, every
+Wightman hierarchy gives these tests on arbitrary windows by the canonical
+continuation and the cluster limit. Uniqueness follows from the boundary.
+\end{proof}
+\formal{\lean{AnalyticData}{Controlled}, \lean{AnalyticLaws}{Local},
+\lean{AnalyticSamples}{Spatial}, \lean{WindowCluster}{window_cluster_iff},
+\lean{AnalyticAxioms}{axioms_iff}, \lean{AnalyticAxioms}{Axioms.change_windows},
+\lean{AnalyticAxioms}{Axioms.reconstruction}.}
+
+\subsection{Assembling subsystems from overlap data}\label{sec:glue}
+
+Let \(S_\alpha\subseteq S\) be a family with the property that every
+finite subset of \(S\) lies in some \(S_\alpha\). The \(S_\alpha\) themselves
+may be infinite. On each \(S_\alpha\) suppose one has a hierarchy
+\(D^\alpha\). Use the same rank function on common species. Say that they
+\emph{agree on Wick windows} if, for each pair and each common component
+word, the ordered Wick values agree on the rational points of some
+nonempty open positive-time window. The window may depend on the pair
+and the word. One may divide out the nonzero polarization phases.
+
+\begin{theorem}[Gluing and spectral null sets]\label{thm:glue}
+There exists a unique Wightman hierarchy on \(S\) restricting to the
+\(D^\alpha\) if and only if each \(D^\alpha\) satisfies the Wightman
+conditions and the overlap condition holds. Let \(E\) and \(E_\alpha\)
+be the joint translation spectral measures in any cyclic realizations of
+the global and restricted hierarchies. For every Borel \(B\subset M\),
+\begin{equation}\label{eq:subsystems}
+                  E(B)=0 \quad\Longleftrightarrow\quad
+                  E_\alpha(B)=0\quad\text{for all }\alpha .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any word choose a subsystem containing all its species and take its
+distribution there. Agreement on the common window extends by continuity
+and uniqueness of the ordered analytic germ to equality of the full
+joint distributions. Thus the choice is immaterial. For each axiom test
+collect the species in the whole test. In (W2) this means the union for
+all packets in the quadratic form. The union is finite and lies in one
+subsystem, where the test is valid. This proves existence. Every word
+is covered, so the global array is unique. Restriction, more generally
+pullback along any map of species allowing repetitions, preserves all
+six conditions. This proves necessity.
+
+For a word \(a\) in a subsystem, the coefficient \(D(a^*\tau_x a)\)
+is exactly the corresponding restricted coefficient. By Fourier
+uniqueness their finite diagonal measures coincide. Equation~\eqref{eq:diag}
+shows that \(E(B)\) kills \([a]\) exactly when the restricted projection
+kills its counterpart. Every word is in some subsystem and the word
+vectors are total in each realization. This proves~\eqref{eq:subsystems}.
+\end{proof}
+\formal{\lean{Species}{pullback}, \lean{Species}{finite_iff},
+\lean{WickOverlap}{Agree.eq}, \lean{WickOverlap}{criterion},
+\lean{Species}{diagonal_select}, \lean{Species}{null_iff},
+\lean{WickOverlap}{Extends.spectrum}.}
+
+In particular the support of the joint measure is the closure of the
+union of the subsystem supports. The Borel statement also compares
+nullity of singletons. It makes no identification of projections
+acting on different Hilbert spaces. A cover by one-species systems fails
+the finite-subset hypothesis as soon as there are two species.

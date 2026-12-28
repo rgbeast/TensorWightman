@@ -1,0 +1,164 @@
+\section{Tube boundaries and analytic input}\label{sec:tubes}
+
+Two analytic problems enter reconstruction. A specified holomorphic
+function may have a prescribed weak trace, in which case one asks about
+uniqueness. Alternatively, the trace itself must be constructed and its
+spectrum determined. We spell out the role of infinity in the second
+problem. For background on distributional boundary values and polynomial
+growth see~\cite[Sec.~4.1 and App.~C]{kqr}. For a formulation via weak
+spectral conditions in Euclidean variables see~\cite{zin}. The revision
+of the Euclidean reconstruction argument in~\cite[Part II]{os} is
+pertinent here. Deducing pointwise bounds on an analytic function
+from estimates on distributional pairings requires a separate
+argument~\cite[Sec.~9.2.2]{kqr}.
+
+\subsection{The directions and their dual}
+
+At order \(n\), number the events from \(1\) and write \(z=x+iy\).
+Set \(y_0=0\) and \(\Delta y_j=y_j-y_{j-1}\). For a subset \(J\) of
+the indices put
+\[
+ m_j(y)=(\Delta y_j)^0-\abs{(\Delta y_j)_{\rm sp}},\qquad
+ \Gamma_J=\{y:m_j(y)>0\text{ for }j\in J\},\qquad
+ \mathcal T_J=M^n+i\Gamma_J .
+\]
+The absolute tube takes all indices. The difference tube takes
+\(J=\{2,\ldots,n\}\). The elementary identity
+\[
+             \sum_j p_j\cdot y_j=\sum_j q_j\cdot\Delta y_j
+\]
+shows that the dual cone is
+\(C_J=\{p:q_j\in\Vf\ (j\in J),\ q_j=0\ (j\notin J)\}\).
+Indeed an inactive increment can vary with either sign. For the
+difference tube this is exactly~\eqref{eq:cone}. The domain is then
+stable under common complex translations. Invariance of a function under
+those translations uses actual translation invariance of the boundary.
+Support at zero in one momentum variable alone would allow derivatives of
+a delta measure in that variable.
+
+\begin{theorem}[One short ray and all long rays]\label{thm:ray}
+Fix \(n,J\) and \(u\in\Gamma_J\). Let \(F_a\), \(a\in A\), be holomorphic
+on the whole tube \(\mathcal T_J\). Consider the bounds
+\begin{align}
+ \abs{F_a(x+iy)}&\le C_{a,K}(1+\norm{x})^{N_{a,K}}
+                    &&(y\in K\Subset\Gamma_J),\label{eq:regular}\\
+ \abs{F_a(x+itu)}&\le Ct^{-N}(1+\norm{x})^M
+                    &&(0<t\le 1),\label{eq:short}\\
+ \abs{F_a(x+itv)}&\le C_{a,v}t^{N_{a,v}}(1+\norm{x})^{M_{a,v}}
+                    &&(v\in\Gamma_J,\ t\ge 1).\label{eq:far}
+\end{align}
+Only~\eqref{eq:short} requires common constants and powers.
+These bounds hold if and only if there is a pointwise bounded family of
+tempered distributions \(T_a\) with Fourier support in \(C_J\) whose
+Fourier--Laplace representatives equal \(F_a\) on \(\mathcal T_J\).
+The family is unique. There are common \(C',N'\) such that
+\begin{equation}\label{eq:margin}
+ \abs{F_a(z)}\le C'(1+\norm{z}+c^{-1})^{N'}
+ \qquad (0<c\le1,\ m_j(\impart z)\ge c\text{ for }j\in J).
+\end{equation}
+There exists a continuous Schwartz seminorm \(p\) such that for all
+\(a\), \(f\in\Sch_n\) and \(y\in\Gamma_J\) with \(\norm{y}\le 1\),
+\begin{equation}\label{eq:weak}
+ \left|\int F_a(x+iy)f(x)\,dx-T_a(f)\right|\le\norm{y}\,p(f).
+\end{equation}
+\end{theorem}
+
+Pointwise boundedness means \(\sup_a\abs{T_a(f)}<\infty\) separately
+for every \(f\). Tests are transported by the coordinate permutation
+when passing between time-first and time-last notation. The estimate in
+\eqref{eq:weak} includes tangential approaches inside the cone. It is an
+estimate after smearing.
+
+\begin{proof}
+Write \(H_a(t,f)=\int F_a(x+itu)f(x)\,dx\).
+On compact intervals of positive heights,~\eqref{eq:regular} and
+holomorphy permit differentiation of the pairing. The Cauchy--Riemann
+equations transfer the derivative to the test,
+\[
+               H_a'(t,f)=-i H_a(t,\partial_u f).
+\]
+The right side initially has a bound of order \(t^{-N}\) times a
+Schwartz seminorm. Integration from \(t\) to 1 lowers the exponent by
+one for \(N>1\). At \(N=1\) the logarithm is bounded by a constant
+times \(t^{-1/2}\), an integrable power for the next step. Repeating the
+argument on the differentiated tests gives Cauchy limits at zero and
+uniform bounds on each test. Continuity of the limiting linear forms
+follows by uniform boundedness on the Fréchet test space. This constructs
+the trace in direction \(u\).
+
+For spectral support, take a compact frequency test \(g\) in the strict
+half-space \(p\cdot v<0\), where here \(p\cdot v=\sum_j p_j\cdot v_j\).
+Transporting between horizontal slices by the Cauchy--Riemann equations
+gives the pairing with \(g\) at the trace as the pairing on the slice
+\(tv\) with frequency test \(e^{t p\cdot v}g(p)\). To see the sign,
+the Fourier transform of the horizontal slice acquires the factor
+\(e^{-t p\cdot v}\). One can first compare two interior slices along their
+segment, using~\eqref{eq:regular}, and then let the first height decrease
+along \(u\). The compact support of \(g\) gives an exponential gain in
+every seminorm of the compensating test. By~\eqref{eq:far} the pairing
+vanishes as \(t\to\infty\). Intersection over \(v\) gives \(C_J\).
+
+For a distribution with this support, evaluate its transform on a
+Schwartz representative of the damped exponential which agrees with it
+near the cone. The representative can be altered away from the cone
+without changing the value. In the active increments the damping follows
+from \(q_j\cdot\Delta y_j\ge q_j^0m_j(y)\). One cuts off the inactive
+variables near zero. Derivative and polynomial-weight estimates for the
+resulting tests yield~\eqref{eq:margin} by equicontinuity of the family.
+The kernel so obtained is holomorphic and has the prescribed boundary.
+In particular the margin bound gives~\eqref{eq:regular}--\eqref{eq:far}.
+
+It remains to identify this kernel with the original \(F_a\). For their
+difference, smearing in \(x\) against a compact test and translating
+along the complex line in direction \(u\) gives a holomorphic function
+in the upper half-plane. To obtain a continuous zero boundary, let
+\(z=s+it\) approach \(s_0\in\R\) from above. Absorb \(su\) into the test.
+The translated tests converge in \(\Sch_n\) and their supports lie in
+one compact set near \(s_0\). On tests with this support the slice
+functionals tend pointwise to zero. Along every approaching sequence
+they are equicontinuous by uniform boundedness. Hence they also tend
+to zero on the moving tests. Reflection across a real interval and the
+identity theorem give zero in the upper half-plane. At \(z=i\),
+separation by compact tests gives equality on the whole real slice at
+height \(u\).
+Holomorphic uniqueness from this totally real slice gives equality
+throughout the connected tube. This last argument requires only equal
+weak traces on one common admissible ray. Finally the uniformly bounded
+family of supported boundaries gives common seminorm bounds on the
+small-height pairings and their transferred first derivatives. Integrate
+along the segment to the boundary to obtain~\eqref{eq:weak}.
+\end{proof}
+\formal{\lean{TubeReconstruction}{RayData.reconstruct},
+\lean{TubeReconstruction}{ray_data_iff}, \lean{TubeReconstruction}{RayData.estimate},
+\lean{ForwardSpectrum}{support_of_halfspaces}, \lean{ForwardKernel}{kernel},
+\lean{MovingCompact}{compact_moving_zero}, \lean{ForwardSmear}{ZeroTrace.smear_limit},
+\lean{ForwardUniqueness}{WeakTrace.unique}, \lean{UniformBoundary}{uniform_error}.}
+
+The short-ray condition by itself cannot impose positive frequency.
+For instance \(e^{-iz}\) has a bounded trace from the upper half-plane
+and grows exponentially as \(\impart z\to+\infty\). In several variables
+a single long ray can miss an offending half-space. No common power in
+the order \(n\) is asserted in Theorem~\ref{thm:ray}.
+
+\subsection{When only time is complex}
+
+Suppose a second description gives \(w(\zeta,\mathbf x)\), continuous
+jointly for real spatial coordinates and strictly ordered imaginary
+times, holomorphic in the complex times at each fixed \(\mathbf x\).
+Fix \(a_1<\cdots<a_n\). Suppose that its trace along
+\(\zeta=x^0+ita\) on Schwartz tests equals a distribution \(T\) with
+support condition~\eqref{eq:cone}, in the sense of Fourier support.
+Then at the same heights
+\begin{equation}\label{eq:time}
+ w(x^0+ia,\mathbf x)=K_T(x+i(a,\mathbf 0)),
+\end{equation}
+where \(K_T\) is the canonical difference-tube kernel. Indeed the change
+of coordinates preserves volume. On the lines parallel to \((a,\mathbf0)\)
+the one-variable argument in the preceding proof applies with real space
+fixed in the time description. It identifies the indicated slice. When
+the trace hypothesis is available for every ordered \(a\), this gives
+all such slices, including Wick points with vanishing real times. The
+argument does not assume a holomorphic extension of \(w\) in its spatial
+variables.
+\formal{\lean{TimeSections}{slice}, \lean{TimeSections}{boundary_eq},
+\lean{TimeSections}{identify}, \lean{TimeSections}{chart_wick}.}

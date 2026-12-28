@@ -1,0 +1,10 @@
+Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Independent examples 10
+Project modules including the root 299
+Safe declarations 9032, theorem declarations 6438
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+Excluded unsafe or partial declarations 18, none used by safe declarations
+Verified 901 named theorems and checked dependency paths
+Kernel replay passed
+Input digest SHA-256 f9fcca8017e281a1e3ee48c833ca2ac0f7c2b67e5804625feb32d9d8b16b8d57

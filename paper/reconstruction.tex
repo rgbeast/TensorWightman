@@ -1,0 +1,287 @@
+\Needspace{9\baselineskip}
+\section{Reconstruction on invariant domains}\label{sec:reconstruction}
+
+\subsection{Packets and the six distribution conditions}
+
+Write \(M=\R^{1+3}\), \(p\cdot x=p^0x^0-\mathbf p\cdot\mathbf x\),
+\(V_+=\{p:p^0>\abs{\mathbf p}\}\). The closed future cone is \(\Vf\).
+Inner products are linear in the second argument. Fix a set \(S\) of species
+and a rank \(r(s)\in\N\) for each species. The component set and the test
+spaces are
+\[
+ I=\coprod_{s\in S}\{0,1,2,3\}^{r(s)},\qquad
+ \Sch_n=\Sch(M^n,\C),\qquad \Sch_0\simeq\C.
+\]
+There is no uniform bound on the ranks. For every ordered \(\ii\in I^n\)
+we are given a continuous complex-linear functional \(D_{\ii}\) on \(\Sch_n\).
+The choice of domain expresses temperedness. We allow components to vanish or satisfy linear relations.
+
+A \emph{packet} \(a=(\ii,F)\) has value \(D(a)=D_{\ii}(F)\).
+The product \(ab\) concatenates labels and takes the exterior tensor
+product of the two tests. Write \(a^*\) for the reversed label list with
+test \(\overline{F(x_n,\ldots,x_1)}\) and \(\tau_y a\) for the packet with
+test \(F(x_1-y,\ldots,x_n-y)\). Denote by \(1\) the empty packet with
+constant test one.
+
+\begin{definition}\label{def:axioms}
+A \emph{Wightman hierarchy} satisfies the following conditions.
+\begin{enumerate}[label=\textup{(W\arabic*)},leftmargin=3.4em]
+\item \emph{Normalization.} \(D(1)=1\).
+\item \emph{Positivity.} For every finite list of packets, with repetitions and
+arbitrary degrees, and every list of complex coefficients,
+\[
+ \sum_{\alpha,\beta}\overline{c_\alpha}c_\beta D(a_\alpha^*a_\beta)
+       \ \in [0,\infty)\subset\C .
+\]
+\item \emph{Covariance.} Let \(g=(\Lambda,y)\) be a proper orthochronous
+Poincaré transformation and \(gF=F\circ(g^{-1})^{\times n}\).
+On the real component basis let \(R(\Lambda)\) act by the tensor powers
+of the vector representation, separately for each species. Then
+\[
+ D_{\ii}(F)=\sum_{\jj}
+ \left(\prod_{k=1}^n R_{j_k i_k}(\Lambda)\right)D_{\jj}(gF).
+\]
+Each output slot ranges over the components of the same species as its input.
+\item \emph{Locality.} If a compact test has closed support in the open set
+\((x_k-x_{k+1})^2<0\), exchanging both the adjacent variables and their labels
+preserves its value.
+\item \emph{Spectrum.} With
+\(\widehat F(p)=\int \exp(i\sum_j p_j\cdot x_j)F(x)\,dx\), the functional
+\(\widehat D_{\ii}(G)=D_{\ii}(\mathcal F^{-1}G)\) is supported in
+\begin{equation}\label{eq:cone}
+ C_n=\left\{p:\sum_{j=1}^n p_j=0,\quad q_k:=\sum_{j=k}^n p_j\in\Vf
+                              \quad(1\le k\le n)\right\}.
+\end{equation}
+Equivalently it vanishes on compact smooth tests off this closed set.
+\item \emph{Clustering.} For every spacelike \(v\) and every pair of packets,
+\[
+ \lim_{t\to+\infty}D(a\,\tau_{tv}b)=D(a)D(b).
+\]
+The left block is in its original order.
+\end{enumerate}
+\end{definition}
+
+The first five conditions will be called \emph{kinematics}. Cross terms
+in (W2), including those with the empty packet, give \(D(a^*)=\overline{D(a)}\).
+For a two-point function \(p_1=-p_2\), \(p_2\in\Vf\).
+Translating the second event therefore gives \(e^{ip_2\cdot y}\).
+This fixes the sign of the imaginary displacement below. The formal
+coordinates of \src{H4} store time last. The label and ordered momentum
+coordinates use time first. The conversion to a Euclidean dual covector
+also changes the spatial signs and absorbs the Fourier library's \(2\pi\).
+
+\formal{\lean{WightmanAxioms}{WightmanAxioms},
+\lean{OrderedAxioms}{MatrixPositive}, \lean{OrderedAxioms}{Clustering},
+\lean{JointFourier}{toMomentum_apply}, \lean{Equivalence}{conservedCone}.}
+
+\subsection{Operator assumptions}
+
+An \emph{operator system} consists of a complex Hilbert space \(\Hil\), a
+strongly continuous unitary action \(U\) of the same Poincaré group, a
+unit vector \(\Om\) fixed by this action, a common invariant linear domain
+\(\Dom\) containing \(\Om\), and component fields
+\(\Phi_i:\Sch_1\to\operatorname{End}(\Dom)\) complex-linear in the test.
+Write \(U(x)\) for the translations. We require
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The translation-fixed subspace is \(\C\Om\). For every \(u\in\Hil\)
+the Fourier support of \(x\mapsto\ip{u}{U(x)u}\) lies in \(\Vf\), with the
+positive-character convention above.
+\item Matrix elements between vectors of \(\Dom\) are continuous in the test,
+and \(\ip{\Phi_i(f)u}{v}=\ip{u}{\Phi_i(\bar f)v}\) on \(\Dom\).
+\item \(U(g)\Phi_i(f)u=\sum_j R_{ji}(\Lambda)\Phi_j(gf)U(g)u\).
+The fields commute on \(\Dom\) for compact smearings with mutually
+spacelike separated supports.
+\item Products of the smeared components on \(\Om\), including the empty
+product, span a dense subspace \(\Dom_{\rm pol}\).
+\end{enumerate}
+Given the full group and vacuum assumptions, the spectral test in (i)
+can equivalently be replaced by nonnegativity of the time generator.
+Lorentz covariance transports this half-space constraint to all boosted
+frames. A time-translation group alone would give only the energy half-space.
+
+\begin{theorem}[Mixed reconstruction]\label{thm:reconstruction}
+Definition~\ref{def:axioms} is equivalent to the existence of an operator
+system satisfying
+\begin{equation}\label{eq:match}
+ \ip{\Om}{\Phi_{i_1}(f_1)\cdots\Phi_{i_n}(f_n)\Om}
+        = D_{\ii}(f_1\ts\cdots\ts f_n)
+\end{equation}
+for every word. Its ordered products have canonical joint extensions into
+\(\Hil\) on each domain vector. The vacuum distributions agree with
+\(D_{\ii}\) on all of \(\Sch_n\). One may take \(\Dom=\Dom_{\rm pol}\),
+or the invariant domain generated by arbitrary joint vacuum packets.
+For any two realizations there is a unique vacuum-preserving unitary
+intertwining the fields on the cyclic polynomial cores. It also intertwines
+the Poincaré actions and the joint translation spectral projections.
+Countably many species suffice for separability.
+\end{theorem}
+\formal{\lean{OperatorFields}{System}, \lean{HamiltonianAxioms}{spectrum_iff},
+\lean{OperatorDistributions}{realization_iff},
+\lean{OperatorUniqueness}{reconstruction}, \lean{PacketSystem}{packet_reconstruction},
+\lean{WightmanAxioms}{joint_recovery}, \lean{WightmanAxioms}{separable}.}
+
+\subsection{Proof of Theorem~\ref{thm:reconstruction}}
+
+\lead{The positive form}
+Let \(L=\C^{(I)}\) be the algebraic direct sum with componentwise conjugation.
+A letter is a pair \((u,f)\in L\times\Sch_1\). Extend the right side of
+\eqref{eq:match} multilinearly in the labels to a function \(W\) of words.
+The finite component sum in (W3) defines the action on \(L\), even if the
+space of species has no countable generating set. Reverse words and conjugate
+both entries of each letter to form \(w^*\). On the complex span of formal
+words use the form
+\[
+                    \ip{w}{w'}=W(w^*w').
+\]
+Expanding every polarization in a finite list of words gives a single
+finite packet matrix, so (W2) makes the form positive. Its zero-norm
+subspace is orthogonal to all words by Cauchy--Schwarz. For left insertion
+\(L_a\), \(\ip{L_a w}{w'}=\ip{w}{L_{a^*}w'}\). Consequently insertion
+descends to the quotient. Relations expressing linearity also pair to
+zero with every word. Complete the quotient, write \([w]\) for the class
+of \(w\), and take \(\Om=[1]\). Normalization, the adjoint law and cyclicity
+follow. Locality holds on these vectors by inserting arbitrary words on
+the two sides of an adjacent exchange in (W4). One first uses compact
+tests for every other slot and then removes their cutoffs by continuity.
+
+\lead{Translations and the full group}
+The simultaneous action on tests and labels preserves the form by (W3).
+The inverse gives surjectivity. On word vectors, strong continuity follows
+by expanding the squared norm of an increment as four vacuum expectations.
+Schwartz pullbacks vary continuously and each polarization stays in a
+finite-dimensional subspace. Isometry extends continuity to the completion.
+
+For each vector \(u\), the continuous positive-definite coefficient
+\(\ip{u}{U(x)u}\) gives a finite positive measure \(\mu_u\). The
+construction of the joint projections may be seen first on a translation
+orbit. Cutting the exponential \(p\mapsto e^{ip\cdot x}\) by a Borel
+indicator defines a contraction on its cyclic \(L^2(\mu_u)\) space.
+Polarization and uniqueness of the Fourier transforms identify the cuts
+consistently. The resulting projections \(E(B)\) satisfy
+\begin{equation}\label{eq:diag}
+ \mu_u(B)=\norm{E(B)u}^2,\qquad
+ \ip{u}{U(x)u}=\int e^{ip\cdot x}\,d\mu_u(p).
+\end{equation}
+For a word vector the translated block contributes precisely the suffix
+momentum at its left edge. Condition (W5) implies that its diagonal measure
+is supported on \(\Vf\). A bounded projection vanishing on all word vectors
+is zero, which proves the spectrum condition on the whole Hilbert space.
+
+\formal{\lean{SpectralMeasure}{KernelPositive.realize},
+\lean{SpectralMeasure}{joint}, \lean{OperatorAxioms}{word_spectrum},
+\lean{WightmanAxioms}{strongly_continuous}.}
+
+\lead{The vacuum line}
+By (W6), matrix coefficients between word vectors along a spacelike
+ray converge to those of \(\ketbra{\Om}\), the rank-one projection onto
+the vacuum. Here and below \(\ketbra{u}v=u\ip{u}{v}\). The bound
+\(\abs{\ip{u}{U(x)v}}\le\norm{u}\norm{v}\) extends convergence to all
+vectors. A translation-invariant vector is therefore its vacuum projection.
+
+Conversely, for an operator system one must prove the cluster limit.
+Uniqueness of the invariant vector alone would only specify an atom.
+For compact words the two blocks commute for sufficiently large
+\(\abs{\mathbf x}-\abs{x^0}\), even after any fixed additional translation.
+The coefficient at \(x+y\) then agrees with an exchanged coefficient at
+\(-(x+y)\). Smearing in \(y\) against a Schwartz function with frequency
+cutoff strictly in positive energy kills the exchanged coefficient by
+the spectrum condition. Dominated convergence shows that the original
+cutoff coefficient tends to zero. Approximate the indicator of the
+punctured forward cone by bounded smooth cutoffs of this kind. The
+\(L^2(\mu_u)\) error bounds the matrix-element error uniformly in \(x\).
+Only \(E(\{0\})\) remains. Compact words are total and the invariant
+subspace is the vacuum line, hence
+\[
+ \lim_{\abs{\mathbf x}-\abs{x^0}\to+\infty}\ip{u}{U(x)v}
+       =\ip{u}{\Om}\ip{\Om}{v}.
+\]
+This gives (W6) on taking the adjoint of the left packet. No spectral
+gap has been used.
+\formal{\lean{Cluster}{swap_blocks}, \lean{Cluster}{off_origin},
+\lean{Cluster}{fixed_limit}, \lean{Equivalence}{Model.Realizes.uniform_cluster}.}
+
+\lead{The converse on joint tests}
+Fix \(v\in\Dom\) and let one test in an ordered product vary. The product
+to the right first acts on \(v\). The entire prefix to the left can be
+moved to the other domain vector by adjunction. Thus pairing the resulting
+vector with any vector of \(\Dom\) is continuous in the varying test.
+Continuity in Hilbert norm follows by a Baire argument. Indeed, for the
+linear map \(A\) under consideration the sets
+\[
+ \{f:\norm{Af}\le m\}=
+ \bigcap_{\substack{u\in\Dom\\\norm{u}\le 1}}
+             \{f:\abs{\ip{u}{Af}}\le m\},\qquad m\in\N,
+\]
+are closed by density and cover \(\Sch_1\). One has nonempty interior. Translation
+and subtraction give boundedness near zero. This argument avoids applying
+an unbounded prefix to a limit outside its domain.
+
+The Schwartz kernel theorem now extends the ordered product to a continuous
+\(\Hil\)-valued map of a joint test. In the formal proof this step is
+iterated in the number of factors. The binary extension uses a convergent
+expansion into product tests with seminorm estimates. Uniqueness follows
+from Fourier inversion after a compact cutoff and removal of the cutoff.
+In particular \eqref{eq:match} fixes the full vacuum functional. The
+identity \(\ip{[a]}{[b]}=D(a^*b)\) extends to joint packets by continuity
+in each entry. It gives mixed positivity, and the same extension gives
+covariance. For spectrum, change from the individual variables to the
+successive differences and the basepoint. Inserting a simultaneous shift
+of a suffix between two words gives a translation coefficient with forward
+support. The dual variables are the \(q_k\) in~\eqref{eq:cone}. Translation
+invariance makes the basepoint functional integration, hence its dual
+momentum is zero.
+
+There is a support issue in proving (W4). Density of arbitrary product
+tests does not preserve spacelike separation. Convolve a compact joint
+test supported inside the required open set with a shrinking product
+mollifier. At sufficiently small radius, every translated product used
+over the support has its two relevant factors spacelike separated.
+Local commutation cancels the difference for each such product. Integrate
+against the original test and pass to the joint Schwartz limit.
+\formal{\lean{DomainProducts}{continuous}, \lean{Kernel}{kernel_tensor},
+\lean{JointFourier}{product_ext}, \lean{LocalProducts}{local_ext},
+\lean{OperatorDistributions}{recovery}.}
+
+\lead{The domains and the unique unitary}
+A second canonical domain \(\Dom_{\rm pkt}\) is the span of all joint
+vacuum packet vectors. These vectors are obtained as limits of polynomials.
+To act on \([b]\) by a packet \(a\), send it to \([ab]\). Pairing with
+the dense polynomial domain and moving \(a\) to the other side shows
+that this is independent of linear relations among the \([b]\). The
+same approximation applied to \(b\) and \(ab\) gives graph convergence.
+The packet action is closable and has the same closure as its restriction
+to \(\Dom_{\rm pol}\). If a packet vector also belongs to the originally
+supplied domain, the two elementary field actions agree there by adjunction.
+
+For two realizations the map \([w]_1\mapsto[w]_2\) preserves all Gram
+matrices and has dense range. Its unitary extension is uniquely forced
+by the vacuum and the field action. Covariance on words gives intertwining
+of the group. Fourier uniqueness gives intertwining of each Borel
+projection. Taking joint limits transfers the packet domains and the
+closed packet graphs. For countable \(S\) the component basis is countable.
+A countable dense choice of smearings and finite words already gives
+separability. A more restrictive total set is constructed in
+Section~\ref{sec:probes}. This concludes the proof.\hfill\qedsymbol
+
+\formal{\lean{BorchersDomain}{action_closure}, \lean{PacketFields}{packetFields_original},
+\lean{OperatorUniqueness}{Intertwines}, \lean{OperatorUniqueness}{projection},
+\lean{PacketEquivalence}{closed_joint}.}
+
+\subsection{What changes on a larger domain}
+
+For a field given on \(\Dom\), formal adjunction implies closability.
+The closure of its polynomial restriction is contained in its closure
+on \(\Dom\). No equality of arbitrary extensions or essential
+self-adjointness of real smearings is asserted. For the self-adjoint
+translation generators there is a stronger conclusion. With
+\(U(tv)'|_{t=0}=iP_v\), both \(\Dom_{\rm pol}\) and \(\Dom_{\rm pkt}\)
+are graph cores for \(P_v\). On packets one has
+\[
+              [P_v,\Phi_i(f)]= i\Phi_i(\partial_v f).
+\]
+Indeed \(\frac{d}{dt}f(\,\cdot-tv)|_0=-\partial_v f\). Differentiation
+of the translated packet controls the generator on a dense invariant
+set. Product-test approximation of both a joint test and its derivative
+then gives the polynomial core assertion.
+\formal{\lean{Closable}{closure_inclusion}, \lean{TranslationCores}{packet_core},
+\lean{TranslationCores}{polynomial_core}, \lean{PolynomialGenerators}{field_commutator}.}

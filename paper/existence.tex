@@ -1,0 +1,167 @@
+\section{When do raw scalar observations admit a theory?}\label{sec:existence}
+
+The uniqueness statements start with admissible candidates. We now start
+with scalar constraints, without a candidate distribution. The criterion
+encodes all the Wightman laws in finite requests with common bounds. Its
+purpose is to expose which uniform conditions a construction by finite
+approximations would have to supply.
+
+\subsection{Finite requests}
+
+Give each packet \(p=(\ii,f)\) a complex unknown \(z_p\).
+A clause involves a polynomial \(P\) in finitely many unknowns and
+their conjugates, with complex constants. The three kinds of clause
+and their real errors are
+\[
+\begin{array}{c|c}
+ \text{condition} & \text{error}\\ \hline
+ P=0 & \abs P\\
+ P\in[0,\infty)\subset\C & \max\{-\Rea P,\abs{\impart P}\}\\
+ \abs P\le r & \abs P-r .
+\end{array}
+\]
+The clause holds if its error is nonpositive. Prescribe a set
+\(\mathcal P\) of such clauses. In particular, an exact reflected
+reading is a linear equation in one packet value, and data with closed
+error disks use the third kind.
+
+Choose an \emph{envelope} and a \emph{cluster schedule}. For each
+tuple \(\ii\) an envelope gives a seminorm \(B_{\ii}\) equal to a natural
+number times the maximum of finitely many Schwartz seminorms, with zero
+allowed. For each selected word \(w\) of translated bumps and each
+accuracy index \(k\), the schedule gives \(K(w,k)\in\N\). A word as
+an atom denotes its product packet. Adjoin to \(\mathcal P\) the clauses
+below.
+
+\begin{enumerate}
+\item Impose normalization, mixed positivity, covariance, adjacent
+locality and spectrum on determining families of tests. For positivity
+use finite forms with Gaussian-rational coefficients. For covariance
+use dense frames and tests. For locality and spectrum choose dense
+families within the appropriate test subspaces, so the support
+restrictions are respected.
+\item For every prescribed \(w,k\) and every integer \(j\ge K(w,k)\)
+require
+\[
+          \left|z_{w^*\tau_{j e}w}-\overline{z_w}z_w\right|
+                     \le \frac1{k+1}.
+\]
+\item Fix a dense sequence \(f_a\) at each tuple and write
+\(u_a=z_{(\ii,f_a)}\). At that tuple impose, for all \(a,b,c\) and
+\(q\in\Q+i\Q\),
+\begin{align*}
+ \abs{u_a-u_b}&\le B_{\ii}(f_a-f_b),\\
+ \abs{u_a-u_b-u_c}&\le B_{\ii}(f_a-f_b-f_c),\\
+ \abs{u_a-q u_b}&\le B_{\ii}(f_a-q f_b).
+\end{align*}
+For each packet used by a law or observation also impose
+\(\abs{z_{(\ii,f)}-u_a}\le B_{\ii}(f-f_a)\) for all \(a\).
+\end{enumerate}
+
+Given the two choices, a finite request consists of a finite subset
+of the clauses and a tolerance \(\varepsilon>0\). Assign numbers only
+to the atoms in the request, satisfying
+\(\abs{z_{(\ii,f)}}\le B_{\ii}(f)\) and making every selected error
+strictly less than \(\varepsilon\). The order of the quantifiers is
+\begin{equation}\label{eq:feasible}
+ \exists B,K\quad\forall\,\text{finite requests}\quad
+                      \exists\,\text{an assignment}.
+\end{equation}
+Assignments need not be consistent across requests. The envelope and
+the schedule must be the same throughout. If the onset of cluster
+control could move beyond the largest displacement in each finite
+request, the displayed cluster tests would give no tail information.
+
+\begin{theorem}[Finite feasibility]\label{thm:finite}
+Condition~\eqref{eq:feasible} is equivalent to the existence of a
+Wightman hierarchy satisfying \(\mathcal P\), hence to a matching
+operator system. At any fixed envelope and schedule, failure of
+feasibility admits a finite obstruction with positive tolerance.
+\end{theorem}
+
+\begin{proof}
+An actual hierarchy supplies the envelope by continuity on each Schwartz
+space and the schedule by clustering. Its values solve all requests.
+Conversely, extend every finite assignment by zero on the unused
+coordinates. These assignments lie in the compact product
+\(\prod_{(\ii,f)}\{z:\abs z\le B_{\ii}(f)\}\).
+Take an ultrafilter limit refining increasing finite subsets and
+decreasing tolerances. Errors are continuous functions of finitely
+many coordinates. Every clause therefore holds at the limit.
+
+At a fixed tuple the first difference estimate gives a unique continuous
+extension by limits along \(f_a\to f\). The next two estimates give
+addition and Gaussian-rational linearity, hence complex linearity by
+continuity. The comparisons with all used atoms force these extended
+functionals to retain the assigned values wherever required. This
+last step prevents an assignment to an isolated observation from
+being unrelated to the distribution. The dense tests give the five
+kinematic laws. The scheduled diagonal tests identify the invariant
+line, by the projection argument of Section~\ref{sec:reconstruction}
+on a total family. Apply Theorem~\ref{thm:reconstruction}.
+The assertion about failure follows by negating feasibility with the
+two choices fixed.
+\end{proof}
+\formal{\lean{ScalarConstraints}{Feasible.realize},
+\lean{DenseConstraints}{Coherent.extend}, \lean{KinematicConstraints}{laws_iff},
+\lean{ClusterConstraints}{Consistent}, \lean{ClusterConstraints}{consistent_system_iff},
+\lean{FiniteExistence}{finite_failure}.}
+
+\subsection{Countable species and exact interpolation}
+
+When \(S\) and \(\mathcal P\) are countable the clauses can be exhausted
+by increasing finite sets \(s_k\). The test is equivalent to the
+existence, with common \(B,K\), of assignments in \(\Q+i\Q\) at
+stage \(k\) such that
+\[
+     \abs{z_{(\ii,f)}}<B_{\ii}(f)+\frac1{k+1},\qquad
+     \operatorname{error}(c)<\frac1{k+1}\quad(c\in s_k).
+\]
+The slack permits rational approximation of points on disk boundaries.
+In the reverse direction compactness in the disks enlarged by one and
+vanishing slack recover the exact disk bounds.
+
+Even for an arbitrary family \(\mathcal P\) of clauses and countably
+many species, there exists a countable \(\mathcal P_0\subseteq\mathcal P\)
+with the same solutions among all tempered hierarchies. Record the
+finite seminorm budget as a discrete coordinate at each tuple together
+with the values on the dense tests. This gives a second countable
+space of records. Evaluation at every packet is continuous on it
+because the relevant budget is locally constant. The open violation
+sets of the clauses have a countable subfamily with the same union.
+Every tempered hierarchy admits some budgets, which proves the assertion
+without first restricting to one envelope.
+
+\begin{corollary}[Exact reflected data]\label{thm:origin}
+For countably many species, let \(g\) be an arbitrary complex table on
+all rational balanced pairs, including the empty pair. The rational
+finite tests for the equations \(G_D=g\) succeed if and only if there
+exists a unique Wightman hierarchy with these readings. In that case
+there is a holomorphic interpolant on the difference tubes. Any other
+holomorphic interpolant there agrees on those tubes. The operator
+realization is unique in the sense of Theorem~\ref{thm:reconstruction}.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:finite} gives existence and Theorem~\ref{thm:split}
+gives uniqueness. Apply the canonical continuation to the resulting
+hierarchy. At every order and every label list the two reflected windows
+give a full-dimensional real patch after Wick rotation. Continuity
+extends equality there from rational points. Holomorphic uniqueness
+applies to a competitor without any growth assumption on it.
+\end{proof}
+\formal{\lean{FiniteExistence}{rational_checks_iff},
+\lean{CountableReduction}{countable_reduction},
+\lean{FiniteExistence}{rational_system_iff},
+\lean{ReadingConstraints}{balanced_origin}, \lean{ReadingConstraints}{continuation},
+\lean{ReadingConstraints}{reconstruction}.}
+
+Closed error disks give a compatibility problem and can admit many
+solutions. For a requested mass exclusion \(b>0\) one can replace the
+cluster schedule by the fixed cutoff identities~\eqref{eq:cut}. That
+version puts the bound into the constraints. Neither version is an
+algorithm. The choices of budgets, schedules, dense families and
+polynomial constants need not be computable. Success of any one
+finite request alone proves no existence theorem.
+\formal{\lean{ReadingConstraints}{compatible_disks},
+\lean{FiniteExistence}{gapped_existence}, \lean{FiniteExistence}{rational_gap_iff}.}

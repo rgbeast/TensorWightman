@@ -1,0 +1,270 @@
+\Needspace{9\baselineskip}
+\section{One shape for real spacetime tests}\label{sec:probes}
+
+The Reeh--Schlieder theorem gives cyclicity in an arbitrarily small
+open region~\cite{rs,witten}. Here we restrict the allowed tests still
+further. A single shape, chosen independently of the fields, suffices
+at every insertion if its translates can be chosen independently.
+For comparison, Euclidean quantization domains in~\cite{qd} concern
+cyclicity of products. The one-field assertion below concerns the spectral
+measure of a single subspace and can hold even when that subspace is zero.
+
+\subsection{Fourier division and propagation}
+
+For \(b\in\Sch_1\) write
+\(R_b(p)=\int b(x)e^{ip\cdot x}\,dx\).
+A \emph{wave test} in a neighborhood of the origin is a real,
+nonnegative, compactly supported smooth function supported in that
+neighborhood, of integral one, with \(R_b(p)\) real and strictly positive
+for all real \(p\).
+
+\begin{lemma}\label{lem:bump}
+Every neighborhood of the origin contains the support of a wave test.
+If a continuous linear functional on \(\Sch_1\) vanishes on all translates
+of \(b\in\Sch_1\) with nowhere vanishing response, it vanishes identically.
+\end{lemma}
+
+\begin{proof}
+Take a sequence of real, nonnegative, even, normalized smooth bumps
+\(\rho_j\) shrinking to zero. The support of \(\rho_j*\rho_j\) is
+eventually contained in a fixed closed ball inside the neighborhood.
+Its response is \(R_{\rho_j}^2\ge0\) and tends pointwise to one. Sum
+a tail with positive weights chosen so that the first \(j\) Schwartz
+seminorms of the \(j\)-th weighted summand are at most \(2^{-j}\).
+The series converges in \(\Sch_1\) and preserves the common support.
+Each frequency has a strictly positive contribution. Normalize at zero.
+
+For the second assertion let \(T(\tau_x b)=0\) for every \(x\). Then
+\(T(g*b)=\int g(x)T(\tau_x b)\,dx=0\). If \(\widehat f\) is compactly
+supported, \(\widehat f/R_b\) is smooth with compact support, so that
+\(f=g*b\) for some Schwartz \(g\). Such \(f\) are dense by a frequency
+cutoff. Division was only used on compact sets.
+\end{proof}
+\formal{\lean{ReehSchlieder}{wave_test}, \lean{FixedShape}{factor},
+\lean{FixedShape}{determine}.}
+
+Existence of smooth compact bumps with positive Fourier transform and
+global results on completeness of translates have precedents
+in~\cite{tlas,fg}. Passing from all centers to a small open set of centers
+requires another argument. For instance, a spacetime delta functional
+outside the union of the translated supports would annihilate all these
+tests. Positive energy supplies the missing propagation.
+
+We specify the boundary hypothesis used in the fixed-order comparison.
+On products let \(T(\bigotimes f_j)=c((i_1,f_1),\ldots,(i_n,f_n))\)
+for a word functional \(c\) continuous and linear in each test slot.
+Require that for every prefix \(l\), suffix \(r\), \(x\in M\) and
+\(a\in\Vf\), the function
+\[
+                    t\longmapsto c(l\,\tau_{x+ta}r)
+\]
+be the continuous boundary of a bounded holomorphic function in the
+upper half-plane. This condition holds for each component distribution
+under (W1)--(W5), before imposing clustering. In the kinematic
+representation the prefix moves to the bra by adjunction and the
+suffix is a vector translated by the positive-energy group.
+
+\begin{theorem}[Independent local translations]\label{thm:shape}
+Let \(T,T'\) be tempered joint functionals at order \(n\) satisfying
+the preceding boundary hypothesis. At each slot \(j\), choose a Schwartz test \(b_j\)
+with nowhere vanishing response, a nonempty open set \(X_j\subset M\)
+and a dense set \(Z_j\subset M\). If
+\[
+  T\Big(\bigotimes_{j=1}^n\tau_{x_j} b_j\Big)
+  =T'\Big(\bigotimes_{j=1}^n\tau_{x_j} b_j\Big)
+  \qquad(x_j\in X_j\cap Z_j),
+\]
+then \(T=T'\). The same \(b,X,Z\) may be used at every slot and order.
+For operator systems, equality of the vacuum expectations on all such
+words is equivalent to the unique unitary comparison of
+Theorem~\ref{thm:reconstruction}.
+\end{theorem}
+
+\begin{proof}
+Consider the difference on product words, written \(c(lr)\) for a prefix
+\(l\) and suffix \(r\). The line-boundary condition passes to the
+difference by subtraction. For fixed \(l,r\), vanishing of
+\(y\mapsto c(l\,\tau_y r)\) on a nonempty open set propagates to all
+\(y\). Indeed one-variable uniqueness propagates along each line in a
+future timelike direction. Translating a neighborhood along the line
+preserves an open set of zeros. Every displacement is a difference of
+two future timelike displacements. Continuity in each test extends the initial equalities from
+the dense centers to the open windows.
+
+Free the slots from right to left. Suppose the remaining right word
+\(r\) already has arbitrary tests and the next slot is still restricted.
+Fix a desired center \(z\) and a target \(r\). For \(y\) in the window,
+\[
+             c\big(l\,\tau_y\big((i,b)\,(\tau_{-z}r)\big)\big)=0 .
+\]
+The translated suffix to the right of the displayed letter is allowed
+because its tests are free. Propagation at \(y=z\) leaves exactly
+\(c(l\,(i,\tau_z b)\,r)=0\). Lemma~\ref{lem:bump} now frees that slot.
+After the last step use joint product density. For two systems the result
+identifies their joint hierarchies, and the unitary follows from
+Theorem~\ref{thm:reconstruction}. A unitary with the stated intertwining
+property preserves the sampled expectations.
+\end{proof}
+\formal{\lean{LocalSamples}{HasSuffixBoundary}, \lean{KinematicLocal}{suffix},
+\lean{FixedShape}{Rules.letter}, \lean{FixedShape}{Rules.windows},
+\lean{FixedShape}{compare}, \lean{FixedShape}{complete}, \lean{FixedShape}{unitary}.}
+
+The same propagation applies to \(\ip{u}{[lr]}\) for an arbitrary
+Hilbert vector \(u\). The prefix can contain unbounded operators.
+For a polynomial bra, move the prefix by adjunction and use the spectral
+measure. For a general bra, the vector-valued word along the translation
+line has polynomial norm growth by the test-space estimates. Divide by
+a sufficiently high power of a linear factor with its zero below the
+real axis. Approximation of the bra by polynomial vectors now gives
+uniform approximation of the damped coefficient on the whole real line.
+The approximants extend holomorphically and decay at infinity in the
+closed upper half-plane. The maximum principle and boundary uniqueness
+propagate an interval of zeros for their uniform limit. Removing the
+factor gives the required propagation for arbitrary bras.
+\formal{\lean{LocalSpectrum}{line_unique}, \lean{LocalSpectrum}{Spectrum.unique},
+\lean{FixedShape}{of_spectrum}.}
+
+\subsection{A countable family detecting every spectral projection}
+
+\begin{theorem}[Local control measure]\label{thm:control}
+Assume that the label space has a countable spanning set \(G\).
+Fix a nonempty open spacetime region \(O\) and a countable dense
+\(Z\subset M\). There are a wave test \(b\) and a nonempty open window
+\(X\) such that \(\supp(\tau_x b)\subset O\) for \(x\in X\cap Z\).
+Let \(\mathcal W\) consist of the empty word and all finite words
+with labels in \(G\) and independent tests \(\tau_x b\), \(x\in X\cap Z\).
+The vectors \([w]\), \(w\in\mathcal W\), are total. There is a finite
+positive measure \(\nu\) on momentum space such that for every Borel \(B\)
+\[
+  \nu(B)=0\quad\Longleftrightarrow\quad E(B)=0
+  \quad\Longleftrightarrow\quad
+  \mu_{[w]}(B)=0\quad(w\in\mathcal W).
+\]
+\end{theorem}
+
+\begin{proof}
+Fit a ball into \(O\), choose \(b\) supported in a sufficiently small
+ball around the origin and allow centers in the smaller interior ball.
+Orthogonality to the indicated words propagates slot by slot as above.
+Linearity in each label and global cyclicity force the orthogonal vector
+to vanish. The empty word covers the vacuum. Equation~\eqref{eq:diag}
+then gives the last equivalence. The sum of the diagonal measures is
+a countable sum of finite measures. It has a finite equivalent measure.
+Explicitly one may enumerate the words and give the \(j\)-th summand
+weight \(2^{-j}/(1+\norm{[w_j]}^2)\), omitting unused indices.
+\end{proof}
+\formal{\lean{FixedShape}{total}, \lean{FixedShape}{local_total},
+\lean{LocalProbes}{sample_null}, \lean{LocalProbes}{local_detector},
+\lean{LocalProbes}{local_control}.}
+
+The measure expresses the joint spectral measure class. No single
+cyclic vector for the translation group on all of \(\Hil\) is required.
+The restriction to countably many labels can be dropped for totality
+and the word test if the countability conclusion is dropped.
+
+\subsection{A single insertion and a positive-time window}
+
+For a label \(v\in L\) let \(k_v(\xi)\) be the one-event damped vector
+at \(w\xi\). Write
+\[
+ A_v(f)=\Phi(v,f)\Om,\qquad
+ B_v(g)=\int g(\xi)k_v(\xi)\,d\xi .
+\]
+Here \(t(\xi)>0\), \(g\) has compact support in that half-space and the
+one-event vector uses the given complex label without an extra Wick phase.
+A fixed nonzero phase for a basis component would leave its null tests
+unchanged. The integral is a Hilbert-space integral. For a nonempty open
+\(V\) in the positive-time half-space let \(\mathcal B(V)\) consist of
+real, nonnegative, smooth functions of integral one with compact support
+in \(V\).
+
+\begin{theorem}[One-field spectral detection]\label{thm:one}
+Choose any wave test \(b\). For every label \(v\), every Borel set \(B\)
+and every such \(V\), the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\mu_{A_v(b)}(B)=0\).
+\item \(E(B) A_v(f)=0\) for all \(f\in\Sch_1\).
+\item \(E(B) B_v(g)=0\) for all \(g\in\mathcal B(V)\).
+\item \(E(B) B_v(g)=0\) for every smooth complex test compactly
+supported in the positive-time half-space.
+\end{enumerate}
+The closed span of the translation orbit of \(A_v(b)\) equals the closed
+span of all \(A_v(f)\). In particular one wave test can be chosen before
+all the labels, Borel sets and windows.
+\end{theorem}
+
+\begin{proof}
+The map \(A_v\) is continuous and translation equivariant. The projection
+\(E(B)\) commutes with translations. If \(E(B)A_v(b)=0\), it kills all
+translates of that vector. Pair the projected map with an arbitrary
+vector and apply Lemma~\ref{lem:bump} to obtain (ii). The same argument
+with vectors orthogonal to the translation orbit proves the closed-span
+claim. Conversely (ii) gives (i). This also explains the stronger
+measure statement \(\mu_{A_v(f)}\ll\mu_{A_v(b)}\).
+
+For the remaining equivalences replace \(E(B)\) by any bounded operator
+\(P\). If \(P B_v(g)=0\) for all the normalized nonnegative bumps in
+\(V\), continuity and shrinking supports give \(P k_v(\xi)=0\) throughout
+\(V\). Indeed if \(a=P k_v(\xi)\ne0\), use a ball in which the vector
+differs from \(a\) by less than \(\norm{a}/2\) and average there. Pair
+with any bra, transfer \(P\) to the bra and use uniqueness from an open
+Wick window for the one-field coefficient. The boundary yields
+\(P A_v(f)=0\) for every real spacetime test, with complex values allowed.
+In the reverse direction this vanishing includes the damped tests
+representing \(k_v\). Integrating proves (iv), which implies (iii).
+\end{proof}
+\formal{\lean{OneFieldSpectrum}{Translates.orbit},
+\lean{OneFieldSpectrum}{Translates.dominates},
+\lean{OneFieldTests}{test_iff}, \lean{OneFieldTests}{all_iff},
+\lean{LocalProbes}{one_field_null}, \lean{LocalProbes}{one_field_window}.}
+
+No nonvanishing or Hermiticity assumption on \(v\) is needed for this
+comparison. There is a useful direct check of nonvanishing in the
+Hermitian case. For such a \(v\) let \(K(\xi,\eta)\) be the two-point
+difference kernel at \((w\theta\xi,w\eta)\) with both labels \(v\).
+On the positive-time half-space \(K(\xi,\eta)=\ip{k_v(\xi)}{k_v(\eta)}\).
+If \(K(\xi_0,\xi_0)>0\), continuity permits a normalized nonnegative bump
+\(g\) near \(\xi_0\) with
+\[
+          \norm{B_v(g)}^2 =
+          \iint g(\xi)g(\eta)K(\xi,\eta)\,d\xi\,d\eta>0 .
+\]
+This is a vector in the original Hilbert space. A vanishing one-point
+distribution puts it in \(\Om^\perp\). Theorem~\ref{thm:one} compares
+null tests for a given projection in the same Hilbert space. Its
+one-field subspace can be proper. Theorem~\ref{thm:control} tests the
+full representation by allowing all finite words.
+\formal{\lean{ReflectionBump}{reading}, \lean{ReflectedState}{gram},
+\lean{ReflectedState}{identity}, \lean{ReflectedState}{nonzero},
+\lean{ReflectedState}{perpendicular}.}
+
+\subsection{What survives averaging}
+
+Averaging diagonal coefficients poses a different question from
+restricting to subsystems in Theorem~\ref{thm:glue}. Let \(I_0\) be a
+compact metric space with a finite Borel measure \(\lambda\) of full
+support. Let \(c_\alpha(x)=\ip{u_\alpha}{U_\alpha(x)u_\alpha}\) be
+coefficients of strongly continuous unitary translation representations,
+possibly on different Hilbert spaces. Assume continuity in \(\alpha\)
+at each \(x\), and put \(c(x)=\int c_\alpha(x)\,d\lambda(\alpha)\).
+
+\begin{proposition}\label{thm:mixture}
+For an open momentum set \(O\), the Fourier measure of \(c\) vanishes
+on \(O\) if and only if every constituent measure vanishes on \(O\).
+It is equivalent to require this for almost every \(\alpha\).
+\end{proposition}
+\begin{proof}
+The bound \(\abs{c_\alpha(x)}\le\sup_\beta c_\beta(0)<\infty\)
+justifies integration against the Fourier transform of any smooth
+compactly supported test. For a nonnegative such test supported in \(O\),
+the constituent pairings form a continuous nonnegative function on
+\(I_0\). Its integral vanishes exactly when it vanishes everywhere.
+These tests detect the measure on \(O\).
+\end{proof}
+\formal{\lean{SpectralMixture}{diagonal}, \lean{SpectralMixture}{integral_test},
+\lean{SpectralMixture}{zero_iff}, \lean{SpectralMixture}{zero_iff_ae}.}
+
+The open-set restriction matters. Average the characters
+\(e^{i\alpha x^0}\) over \([1,2]\) with Lebesgue measure.
+The average gives zero mass to each singleton, whereas the constituent
+at \(\alpha\) gives mass one to \(\{(\alpha,\mathbf0)\}\).

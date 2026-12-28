@@ -2,7 +2,7 @@
 
 **Mixed bosonic tensor fields in 3+1 dimensions, formalized in Lean 4.35.0**
 
-[Paper (PDF)](paper.pdf) · [Article sources](paper) · [Mathematical guide](GUIDE.md) · [Examples](examples) · [Proof checks](verification) · [Scalar comparison](comparison)
+[Paper (PDF)](paper.pdf) · [Article sources](paper) · [Mathematical guide](GUIDE.md) · [Examples](examples) · [Proof checks](verification) · [Scalar comparison](comparison) · [Licenses](LICENSE)
 
 Grigory I. Rubtsov, Institute for Nuclear Research of the Russian Academy of Sciences · [ORCID](https://orcid.org/0000-0002-6106-2673)
 
@@ -21,8 +21,9 @@ The [paper](paper.pdf) gives precise hypotheses, proofs, related work and links 
 Install Lean and Lake with [elan](https://github.com/leanprover/elan). The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) fix the versions. In a clean checkout, fetch the dependency objects and build the library.
 
 ```sh
-git clone --branch v1.0.0 https://github.com/rgbeast/TensorWightman.git
+git clone https://github.com/rgbeast/TensorWightman.git
 cd TensorWightman
+git switch --detach v1.0.0
 lake exe cache get
 lake build TensorWightman
 lake env lean examples/Standard.lean
@@ -87,6 +88,15 @@ The [library report](verification/checks.txt) and [comparison report](comparison
 
 ## Scope and attribution
 
-The project grew out of [Physics Commons PC-141](https://openrsi.foundation/openrsi-physics/#commons/p/PC-141). It assumes no gauge group, distinguished stress tensor or positive mass gap. The gap criteria test a proposed bound. Establishing the required data for Yang–Mills theory and deriving the analytic input from tensor Osterwalder–Schrader axioms remain separate problems.
+The project grew out of [Physics Commons (OpenRSI-Physics), problem PC-141](https://openrsi.foundation/openrsi-physics/#commons/p/PC-141), in the [Physics Commons catalogue](https://doi.org/10.5281/zenodo.25305117). It assumes no gauge group, distinguished stress tensor or positive mass gap. The gap criteria test a proposed bound. Establishing the required data for Yang–Mills theory and deriving the analytic input from tensor Osterwalder–Schrader axioms remain separate problems.
 
 See [source history and assistance](PROVENANCE.md) and [citation metadata](CITATION.cff).
+
+## Licenses
+
+The [license notice](LICENSE) covers this repository and the original files in [v1.0.0](https://github.com/rgbeast/TensorWightman/releases/tag/v1.0.0).
+
+* [Apache-2.0](LICENSES/Apache-2.0.txt) covers the Lean library, examples, scripts, configuration and code snippets.
+* [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the paper, including the [release PDF](https://github.com/rgbeast/TensorWightman/releases/download/v1.0.0/paper.pdf), documentation and data.
+
+External dependencies and cited works retain their own licenses.

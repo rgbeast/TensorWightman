@@ -1,0 +1,42 @@
+TensorWightman
+==============
+
+Copyright 2026 Grigory I. Rubtsov
+
+The following licenses apply to the original materials in this repository,
+including the corresponding files in release v1.0.0 (commit
+29dc10e95a256338594ace80c7468d945cf5fea1) and its paper.pdf release asset.
+
+Code (Apache-2.0)
+-----------------
+
+The Lean sources and examples, scripts, build, toolchain and Git
+configuration, dependency manifest and code snippets in the documentation
+are licensed under the Apache License, Version 2.0.
+
+    LICENSES/Apache-2.0.txt
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Paper, documentation and data (CC BY 4.0)
+-----------------------------------------
+
+The paper (PDF and LaTeX sources), documentation, citation metadata,
+work log, verification reports and comparison source list are licensed
+under the Creative Commons Attribution 4.0 International License.
+
+    LICENSES/CC-BY-4.0.txt
+    https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution
+---------------------
+
+Grigory I. Rubtsov, Tensor Wightman reconstruction and determination
+from reflected data in Lean, TensorWightman, 2026.
+https://github.com/rgbeast/TensorWightman
+
+Third-party material
+--------------------
+
+Cited works, external dependencies and files retrieved by the optional
+comparison retain their respective licenses. The grants above cover only
+the author's contributions. The license texts are reproduced unmodified.

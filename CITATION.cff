@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the paper and the version of TensorWightman used in your work."
 type: software
+license: Apache-2.0
 title: "TensorWightman"
 version: "1.0.0"
 date-released: 2026-12-28
@@ -20,6 +21,7 @@ keywords:
   - Lean
 preferred-citation:
   type: generic
+  license: CC-BY-4.0
   title: "Tensor Wightman reconstruction and determination from reflected data in Lean"
   authors:
     - family-names: Rubtsov

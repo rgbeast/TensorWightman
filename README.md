@@ -88,9 +88,26 @@ The [library report](verification/checks.txt) and [comparison report](comparison
 
 ## Scope and attribution
 
-The project grew out of [Physics Commons (OpenRSI-Physics), problem PC-141](https://openrsi.foundation/openrsi-physics/#commons/p/PC-141), in the [Physics Commons catalogue](https://doi.org/10.5281/zenodo.25305117). It assumes no gauge group, distinguished stress tensor or positive mass gap. The gap criteria test a proposed bound. Establishing the required data for Yang–Mills theory and deriving the analytic input from tensor Osterwalder–Schrader axioms remain separate problems.
+The project grew out of [Physics Commons (OpenRSI-Physics), problem PC-141](https://openrsi.foundation/openrsi-physics/#commons/p/PC-141), in the [Physics Commons catalogue](https://doi.org/10.5281/zenodo.25305117). It assumes no gauge group, distinguished stress tensor or positive mass gap. The gap criteria test a proposed bound. The derivation of the analytic input from Euclidean axioms lies outside v1.0.0. Establishing the required data for Yang–Mills theory remains open.
 
 See [source history and assistance](PROVENANCE.md), the [work log](log.md) and [citation metadata](CITATION.cff).
+
+## Applications and subsequent developments
+
+[TensorOS](https://github.com/rgbeast/TensorOS) starts with Euclidean
+Schwinger functions in four spacetime dimensions. It uses our tensor
+Wightman axioms, tube analysis and operator reconstruction to
+[reconstruct mixed Wightman distributions](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/TensorOS/OriginalGrowth.lean#L107)
+and [identify the reflected and physical Hilbert spaces](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/TensorOS/OSUnitary.lean#L43).
+The [TensorOS preprint](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/paper.pdf) also gives an
+exact criterion for the factorial growth hypothesis. See the
+[core verification report](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/verification/core-checks.txt).
+
+A second application, [pc141-tensor](https://github.com/rgbeast/pc141-tensor),
+[proves a sharp mass-gap implication](https://github.com/rgbeast/pc141-tensor/blob/0f2fcd39f77b20be953110fc6179cd248b6613f0/PC141Tensor.lean#L40)
+for a symmetric conserved stress tensor with the normalized local
+charge law and a positive spin-two threshold. It builds on the
+[earlier spectral argument](https://github.com/rgbeast/ym-spin-two).
 
 ## Licenses
 

@@ -94,11 +94,11 @@ See [source history and assistance](PROVENANCE.md), the [work log](log.md) and [
 
 ## Applications and subsequent developments
 
-[TensorOS](https://github.com/rgbeast/TensorOS) starts with Euclidean
-Schwinger functions in four spacetime dimensions. It uses our tensor
-Wightman axioms, tube analysis and operator reconstruction to
-[reconstruct mixed Wightman distributions](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/TensorOS/OriginalGrowth.lean#L107)
-and [identify the reflected and physical Hilbert spaces](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/TensorOS/OSUnitary.lean#L43).
+[TensorOS](https://github.com/rgbeast/TensorOS) formalizes
+Osterwalder–Schrader reconstruction for tensor fields in four spacetime
+dimensions. Starting from Euclidean Schwinger functions, it uses our
+tube analysis to [reconstruct mixed distributions satisfying the tensor Wightman axioms](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/TensorOS/OriginalGrowth.lean#L107)
+and our operator reconstruction to [identify the reflected and physical Hilbert spaces](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/TensorOS/OSUnitary.lean#L43).
 The [TensorOS preprint](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/paper.pdf) also gives an
 exact criterion for the factorial growth hypothesis. See the
 [core verification report](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/verification/core-checks.txt).
